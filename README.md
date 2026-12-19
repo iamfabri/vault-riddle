@@ -43,3 +43,9 @@ en/index.html   English version
 ## Author
 
 Fabrício (Fabri) · English teacher and software developer in training.
+
+## Bugs e sugestões / Bugs and suggestions
+
+Achou um erro ou tem uma ideia? [Abra uma issue](https://github.com/iamfabri/vault-riddle/issues/new) contando o que esperava e o que aconteceu.
+
+Found a bug or have an idea? [Open an issue](https://github.com/iamfabri/vault-riddle/issues/new) and say what you expected and what happened.
