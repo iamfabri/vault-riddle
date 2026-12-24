@@ -11,7 +11,7 @@ Um jogo de matemática para a sala de aula, pensado para projetor: cada enigma r
 | 🇧🇷 Português | 3º ano do Ensino Fundamental I | `/pt/` |
 | 🇺🇸 English | 6th and 7th grade (English class, with key words) | `/en/` |
 
-After publishing on GitHub Pages: `https://<your-user>.github.io/vault-riddle/`
+Play online: <https://iamfabri.com/vault-riddle/>
 
 ## Features
 
