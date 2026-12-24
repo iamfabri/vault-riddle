@@ -385,7 +385,13 @@ h2{font-size:clamp(24px,3.4vw,46px);margin:.2em 0;line-height:1.1}
     @keyframes sixB{from{transform:translateY(30px)}to{transform:translateY(-40px)}}
     .sixtxt{font-size:clamp(40px,7vw,100px);font-weight:900;color:var(--gold2);animation:pulse .45s infinite alternate}
     @keyframes pulse{to{transform:scale(1.15)}}
-    </style>
+        /* Scale the ending by height too, so the replay button stays on screen. */
+    #finale #six{font-size:clamp(44px,min(11vw,11vh),160px)}
+    #finale .sixtxt{font-size:clamp(30px,min(7vw,7vh),100px)}
+    #finale .sixtxt+div{font-size:clamp(22px,min(5vw,5vh),70px)!important}
+    #finale h1{font-size:clamp(24px,min(4.5vw,5.5vh),64px)}
+    #finale .sub{margin-block:.2em;font-size:clamp(14px,min(2vw,2.8vh),28px)}
+  </style>
     <section class="slide" id="gameslide">
       <span class="tag" style="background:#80ed99">🎮 FINAL GAME · Detective Replay</span>
       <div id="game">
@@ -402,7 +408,7 @@ h2{font-size:clamp(24px,3.4vw,46px);margin:.2em 0;line-height:1.1}
           <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="mnext" style="display:none">▶ Next step</button><button class="btn" id="mgo" style="display:none;background:#80ed99;box-shadow:0 5px 0 #3a9c56">✔ Continue the adventure</button></div>
         </div></div>
         <div id="pick"><h2>Choose your character! 🎮</h2><div id="chars"></div><p class="sub" style="font-size:clamp(15px,1.8vw,24px)">Magrela comes too! Get 🪙 and 🍝, jump or punch 👊 the 🦀!</p></div>
-        <div id="finale"><div id="six"><span class="hand l">✋</span><span id="finhero">🕵️</span><span class="hand r">✋</span></div><div class="sixtxt">6️⃣ 7️⃣ !</div><div style="font-size:clamp(30px,5vw,70px)">🎄🎅🎁 Merry Christmas! 🎁🎅🎄</div><h1 style="margin:.1em 0">Mission complete, detectives! 🏆</h1><p class="sub" id="finsc"></p><button class="btn" id="replay">🔁 Play again</button></div>
+        <div id="finale"><div id="six"><span class="hand l">✋</span><span id="finhero">🕵️</span><span class="hand r">✋</span></div><div class="sixtxt">6️⃣ 7️⃣ !</div><div style="font-size:clamp(30px,5vw,70px)">🎄🎅🎁 Merry Christmas! 🎁🎅🎄</div><h1 style="margin:.1em 0">Mission complete, detectives! 🏆</h1><p class="sub" id="finsc"></p><p class="sub" style="font-size:clamp(14px,1.6vw,22px);opacity:.85;margin:.3em 1em .8em">🐾 In memory of Magrela, who kept so many of us company at school.</p><button class="btn" id="replay">🔁 Play again</button></div>
       </div>
     </section>
 
