@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O Enigma do Cofre – 3º ano</title>
+<meta name="description" content="Jogo de matemática para a sala de aula: 11 enigmas, 3 cofres e um código secreto. No fim, um jogo 2D mostra cada conta passo a passo.">
+<link rel="canonical" href="https://iamfabri.com/vault-riddle/pt/">
+<link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/vault-riddle/pt/">
+<link rel="alternate" hreflang="en" href="https://iamfabri.com/vault-riddle/en/">
+<link rel="alternate" hreflang="x-default" href="https://iamfabri.com/vault-riddle/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamfabri.com/vault-riddle/pt/">
+<meta property="og:title" content="O Enigma do Cofre">
+<meta property="og:description" content="Jogo de matemática para a sala de aula: 11 enigmas, 3 cofres e um código secreto. No fim, um jogo 2D mostra cada conta passo a passo.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://iamfabri.com/vault-riddle/og-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#14213d;--bg2:#1d3157;--card:#fff;--ink:#14213d;--gold:#fca311;--gold2:#ffd166;--ok:#2a9d8f;--bad:#e63946;--soft:#e5e5e5;--purple:#7b2cbf}
 *{box-sizing:border-box}
@@ -437,6 +451,34 @@ h2{font-size:clamp(24px,3.4vw,46px);margin:.2em 0;line-height:1.1}
 .vault.open .treasure{opacity:1}
 .confetti{position:fixed;top:-20px;font-size:32px;animation:fall linear forwards;pointer-events:none;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+    /* Phones: let every row wrap instead of pushing the page wider than the screen. */
+    @media (max-width:600px){
+      /* 100dvh follows the real height when the browser bar shows. */
+      #app{height:100dvh}
+      #top{padding:6px 10px;gap:6px;justify-content:center}
+      #timer{flex-wrap:wrap;justify-content:center;width:100%;gap:4px}
+      #timer .tb{white-space:nowrap;min-height:34px}
+      #stage{padding:0 10px}
+      .slide{overflow-y:auto}
+      .slide.center{justify-content:safe center}
+      .vis{overflow-wrap:anywhere}
+      #dials{flex-wrap:wrap;justify-content:center;gap:4px;width:100%}
+      #dials .dial{width:24px;height:34px;font-size:17px;border-width:2px;border-radius:8px}
+      #dots{flex-wrap:wrap;justify-content:center;gap:5px;min-width:0}
+      #dots i{width:8px;height:8px}
+      #nav{gap:8px;padding-inline:8px}
+      #nav .hint{display:none}
+      #pick{justify-content:flex-start;gap:8px}
+      #pick h2{font-size:20px;margin:0}
+      #chars{gap:8px}
+      #chars button{flex:0 0 30%;padding:6px 4px;border-width:3px;border-radius:14px;font-size:13px}
+      #chars button span{font-size:44px}
+    }
+    /* Phone on its side: let a tall slide scroll instead of cutting its top. */
+    @media (max-height:500px){
+      .slide{overflow-y:auto}
+      .slide.center,#pick{justify-content:safe center}
+    }
 </style>
 
 <script>
