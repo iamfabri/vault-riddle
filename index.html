@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vault Riddle · O Enigma do Cofre</title>
+<meta name="description" content="A classroom math game: 11 riddles, 3 vaults and one secret code. At the end, a 2D game shows every answer step by step.">
+<link rel="canonical" href="https://iamfabri.com/vault-riddle/">
+<link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/vault-riddle/pt/">
+<link rel="alternate" hreflang="en" href="https://iamfabri.com/vault-riddle/en/">
+<link rel="alternate" hreflang="x-default" href="https://iamfabri.com/vault-riddle/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamfabri.com/vault-riddle/">
+<meta property="og:title" content="The Vault Riddle · O Enigma do Cofre">
+<meta property="og:description" content="A classroom math game: 11 riddles, 3 vaults and one secret code. At the end, a 2D game shows every answer step by step.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://iamfabri.com/vault-riddle/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121b31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔐%3C/text%3E%3C/svg%3E">
+<script>
+/* The Christmas decoration shows only in November and December. */
+if(new Date().getMonth()>=10)document.documentElement.setAttribute('data-xmas','');
+/* Same saved theme as the game pages. */
+try{if(localStorage.getItem('vault-theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.querySelector('meta[name="theme-color"]').content='#c9c2b1'}}catch(e){}
+</script>
+<style>
+:root{--bg:#121b31;--bg2:#1c2b4a;--fg:#e8ecf7;--brand:#ffd166;color-scheme:dark}
+:root[data-theme="light"]{--bg:#c9c2b1;--bg2:#d8d2c3;--fg:#17213d;--brand:#633800;color-scheme:light}
+html:not([data-xmas]) .x-on,html[data-xmas] .x-off{display:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:max(28px,2.6vh);padding:24px;text-align:center;
+font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--fg);background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg) 70%) var(--bg)}
+h1{margin:0;font-size:clamp(2rem,6vw,max(4.5rem,min(3.75vw,6.6vh)));color:var(--brand);line-height:1.05}
+p{margin:0;font-size:clamp(1rem,2.2vw,max(1.625rem,min(1.35vw,2.4vh)))}
+.vault{font-size:clamp(4.375rem,12vw,max(9.375rem,min(7.8vw,13.8vh)))}
+.buttons{display:flex;gap:max(20px,1.8vh);flex-wrap:wrap;justify-content:center}
+a.btn{display:block;min-width:max(240px,7.5em);padding:max(18px,.56em) max(28px,.875em);border-radius:18px;background:#f5a524;color:#14213d;text-decoration:none;
+font-weight:900;font-size:clamp(1.25rem,2.6vw,max(2rem,min(1.66vw,2.9vh)));box-shadow:0 6px 0 #9a6300;transition:transform .1s}
+a.btn:hover{transform:translateY(-3px)}
+a.btn small{display:block;font-size:.55em;font-weight:700}
+a.btn svg{width:1.4em;height:1em;vertical-align:-.12em;margin-right:.35em;border-radius:3px}
+a:focus-visible,#theme:focus-visible{outline:3px solid var(--brand);outline-offset:4px}
+footer{font-size:max(.875rem,min(.73vw,1.3vh))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#theme{position:fixed;top:12px;right:12px;font:inherit;font-size:max(1.25rem,min(1.04vw,1.85vh));min-width:44px;min-height:44px;border:2px solid currentColor;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:360px){body{padding-top:68px}}
+@media (max-height:500px){body{justify-content:flex-start;gap:12px;padding:12px}.vault{font-size:3rem}}
+</style>
+</head>
+<body>
+<button id="theme" title="Light or dark theme · Tema claro ou escuro"><span aria-hidden="true">🌓</span><span class="sr">Light or dark theme</span> <span class="sr" lang="pt-BR">Tema claro ou escuro</span></button>
+<div class="vault" aria-hidden="true">🔐<span class="x-on">🎄</span><span class="x-off">💎</span></div>
+<h1>The Vault Riddle<br><small lang="pt-BR" style="font-size:.5em;color:var(--fg)">O Enigma do Cofre</small></h1>
+<p>Solve the riddles, crack the codes, open the vaults!<br><span lang="pt-BR">Resolva os enigmas, descubra os códigos, abra os cofres!</span></p>
+<div class="buttons">
+  <a class="btn" href="pt/" lang="pt-BR"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#009b3a" d="M0 0h28v20H0z"/><path fill="#fedf00" d="M14 2.4 25.6 10 14 17.6 2.4 10z"/><circle fill="#002776" cx="14" cy="10" r="4.6"/></svg>Português<small>3º ano · Matemática</small></a>
+  <a class="btn" href="en/"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#fff" d="M0 0h28v20H0z"/><path fill="#b22234" d="M0 0h28v2.9H0zm0 5.7h28v2.9H0zm0 5.7h28v2.9H0zm0 5.7h28V20H0z"/><path fill="#3c3b6e" d="M0 0h13v11.4H0z"/><path stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0 3.2" d="M2 2h10M3.6 4.2h8M2 6.4h10M3.6 8.6h8"/></svg>English<small>6th &amp; 7th grade · Math + English</small></a>
+</div>
+<footer>Classroom game · <span lang="pt-BR">jogo para a sala de aula</span> · <a href="https://iamfabri.com/" style="color:inherit;white-space:nowrap">← iamfabri.com</a> · <a href="https://iamfabri.com/privacy/" style="color:inherit">Privacy</a> · <a href="https://iamfabri.com/contact/" style="color:inherit">Contact</a></footer>
+<script>
+document.getElementById('theme').addEventListener('click',function(){
+  var root=document.documentElement,light=root.getAttribute('data-theme')!=='light';
+  if(light)root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+  document.querySelector('meta[name="theme-color"]').content=light?'#c9c2b1':'#121b31';
+  try{localStorage.setItem('vault-theme',light?'light':'dark')}catch(e){}
+});
+</script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+</body>
+</html>

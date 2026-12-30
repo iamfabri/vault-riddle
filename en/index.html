@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vault Riddle – English</title>
+<meta name="description" content="A classroom math game: 11 riddles, 3 vaults and one secret code. At the end, a 2D game shows every answer step by step.">
+<link rel="canonical" href="https://iamfabri.com/vault-riddle/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/vault-riddle/pt/">
+<link rel="alternate" hreflang="en" href="https://iamfabri.com/vault-riddle/en/">
+<link rel="alternate" hreflang="x-default" href="https://iamfabri.com/vault-riddle/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamfabri.com/vault-riddle/en/">
+<meta property="og:title" content="The Vault Riddle">
+<meta property="og:description" content="A classroom math game: 11 riddles, 3 vaults and one secret code. At the end, a 2D game shows every answer step by step.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://iamfabri.com/vault-riddle/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121b31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔐%3C/text%3E%3C/svg%3E">
+<script>
+/* The Christmas decoration shows only in November and December. */
+if(new Date().getMonth()>=10)document.documentElement.setAttribute('data-xmas','');
+/* Set before the page paints, so a saved light theme does not flash dark. */
+try{if(localStorage.getItem('vault-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}
+</script>
+<style>
+/* --u is one hundredth of a 16:9 screen, so type and controls grow with the projector.
+   --zoom carries the A− / A+ choice, the browser zoom and the default font size. */
+:root{--u:calc(min(1vw,1.75vh) * var(--zoom,1));--bg:#121b31;--bg2:#1c2b4a;--fg:#e8ecf7;--brand:#ffd166;--card:#202f52;--card2:#2c3f6b;--line:#4a5f92;--ink:#eef1fb;--muted:#b9c3e0;--dark:#14213d;--gold:#f5a524;--goldsh:#9a6300;--violet:#c492f5;--mint:#84dc9b;--mintsh:#3d8c55;--q:#ffada1;--ok:#3cb5a5;--bad:#e5535e;--ansbg:#163f46;--ansfg:#d6f6ee;--clue:#a8e8be;--clue2:#dcbcff;--sel:#1f4f60;--okbg:#1d524d;--badbg:#5a2a3c;--stepbg:#2a3456;--track:#131d36;--fill:#1f7a70;--fill2:#2b968a;--paper:#d6c79e;--paperink:#1c2540;--veil:#0b1226e0;--solid:#141f39f7;--sky:linear-gradient(#0e1733,#21355f 55%,#43598a);--snow:#b7c4dc;--soil:#6f4a28;--pad:#b9c5e3e6;--shadow:#0007;--s1:#f5a524;--s2:#c492f5;--s3:#84dc9b;color-scheme:dark}
+:root[data-theme="light"]{--bg:#c9c2b1;--bg2:#d8d2c3;--fg:#17213d;--brand:#633800;--card:#e9e3d4;--card2:#d9d1bc;--line:#958c73;--ink:#17213d;--muted:#434b68;--q:#92111c;--ok:#1d7d70;--ansbg:#cde5d8;--ansfg:#08473d;--clue:#19553c;--clue2:#541789;--sel:#c2ddcf;--okbg:#bfdecb;--badbg:#e9bfbb;--stepbg:#e0d4b4;--track:#d0c9b6;--fill:#74c3b5;--fill2:#93d6c9;--paper:#ebe1bf;--veil:#3d3a2fbf;--solid:#d9d3c4f7;--sky:linear-gradient(#7ba5ce,#9cbddc 55%,#b9cfe3);--snow:#dde2e8;--pad:#e9e3d4e6;--shadow:#0000002e;--s1:#6b4000;--s2:#541789;--s3:#19553c;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 20% 0,var(--bg2),var(--bg) 70%) var(--bg);color:var(--fg);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+
+#stage{flex:1;min-height:0;padding:0 20px;position:relative;overflow:hidden}
+.slide{display:none;height:100%;overflow-y:auto;animation:in .45s ease}
+.slide.active{display:flex;flex-direction:column}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.center{align-items:center;justify-content:safe center;text-align:center}
+.center>*{flex-shrink:0;max-width:100%}
+.tag{display:inline-block;flex:none;align-self:flex-start;background:var(--gold);color:var(--dark);font-weight:900;border-radius:999px;padding:4px 18px;font-size:clamp(0.9375rem,calc(var(--u)*1.4),2.875rem)}
+.tag.mid{align-self:center}
+.tag.c2,.digit.c2{background:var(--violet)}
+.tag.c3,.digit.c3{background:var(--mint)}
+h1{font-size:clamp(1.875rem,calc(var(--u)*3.8),8.125rem);margin:.15em 0 .1em;line-height:1.05}
+h2{font-size:clamp(1.5rem,calc(var(--u)*2.7),5.75rem);margin:.2em 0;line-height:1.1}
+.sub{font-size:clamp(1.0625rem,calc(var(--u)*1.8),3.875rem);margin:.25em 0}
+.home{margin:.5em 0 0;font-size:clamp(0.875rem,calc(var(--u)*.85),1.75rem);color:var(--muted)}
+.home a{color:inherit}
+.notebook{background:var(--paper);color:var(--paperink);border-radius:18px;margin-top:10px;padding:12px 24px;font-family:"Comic Sans MS","Segoe Print",cursive;font-size:clamp(1.1875rem,calc(var(--u)*1.8),3.875rem);line-height:1.5;text-align:left;border-left:12px solid #d98b4d;box-shadow:0 8px 20px var(--shadow);display:inline-block}
+
+.panel{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(12px,calc(var(--u)*1.4),48px);box-shadow:0 10px 30px var(--shadow);overflow:auto;min-height:0;display:flex;flex-direction:column;justify-content:safe center;gap:clamp(6px,calc(var(--u)*.7),24px)}
+.panel>*{flex-shrink:0}
+.solo{margin-top:10px;flex:1;text-align:center}
+.big{font-size:clamp(1.1875rem,calc(var(--u)*2.55),5.875rem);font-weight:700;line-height:1.25}
+.q{color:var(--q)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.solo .actions{justify-content:center}
+.btn{background:var(--gold);color:var(--dark);border:0;border-radius:14px;padding:.45em 1em;font-size:clamp(1rem,calc(var(--u)*1.6),3.375rem);font-weight:900;box-shadow:0 5px 0 var(--goldsh);transition:.1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--goldsh)}
+.btn.sec{background:var(--card2);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.btn.go{background:var(--mint);box-shadow:0 5px 0 var(--mintsh)}
+.btn:disabled{opacity:.4}
+.answer{display:none;background:var(--ansbg);border:3px solid var(--ok);border-radius:16px;padding:8px 16px;font-size:clamp(1.1875rem,calc(var(--u)*2.35),5.375rem);font-weight:800;color:var(--ansfg)}
+.answer.show{display:block;animation:in .4s}
+.solo .answer{align-self:center;min-width:min(100%,60%)}
+.digit{display:inline-block;background:var(--gold);color:var(--dark);border-radius:10px;padding:0 .4em;margin-left:.2em}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(6.25rem,calc(var(--u)*8)),1fr));gap:10px}
+.item{background:var(--card2);color:var(--ink);border:4px solid transparent;border-radius:18px;padding:8px;text-align:center;font-weight:800;font-size:clamp(0.9375rem,calc(var(--u)*1.55),3.25rem);transition:.15s}
+.item .e{font-size:clamp(2rem,calc(var(--u)*3.6),7.75rem);display:block;line-height:1.3}
+.item.sel{border-color:var(--ok);background:var(--sel);transform:translateY(-4px)}
+.bar{height:clamp(24px,calc(var(--u)*2.4),80px);background:var(--track);border-radius:999px;overflow:hidden;position:relative}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--fill),var(--fill2));transition:.4s;border-radius:999px}
+.fill.over{background:var(--bad)}
+.barlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:clamp(0.875rem,calc(var(--u)*1.4),3rem)}
+.status{font-size:clamp(1.0625rem,calc(var(--u)*1.8),3.875rem);font-weight:800;min-height:1.3em}
+.tip{font-size:clamp(0.875rem,calc(var(--u)*1.3),2.625rem);color:var(--muted);font-style:italic}
+.vis{overflow-wrap:anywhere;font-size:clamp(2.125rem,calc(var(--u)*3.8),8.25rem);text-align:center;letter-spacing:.05em;line-height:1.15}
+.cl{font-size:clamp(1.1875rem,calc(var(--u)*2.1),4.75rem);font-weight:800;color:var(--clue)}
+.cl:empty,#clues:empty{display:none}
+
+.kids{display:grid;grid-template-columns:repeat(10,auto);justify-content:center;align-content:center;gap:4px 10px;min-height:2.8em;font-size:min(clamp(1.75rem,calc(var(--u)*3.3),7rem),12vw)}
+.kids.grouped{display:flex;flex-wrap:wrap;gap:10px;font-size:clamp(1.625rem,calc(var(--u)*2.8),6rem)}
+.group{background:var(--card2);border:4px dashed #7f9ce8;border-radius:18px;padding:4px 12px;text-align:center}
+.group small{display:block;font-weight:900;font-size:.42em}
+.clock{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+.clock svg{width:clamp(130px,calc(var(--u)*14),480px)}
+.digital{font-family:"Courier New",monospace;font-size:clamp(2.5rem,calc(var(--u)*5.2),11.25rem);font-weight:900;background:#0b1428;color:#7cffb2;border-radius:18px;padding:.05em .35em}
+.rings{font-size:clamp(1.5rem,calc(var(--u)*2.4),5rem);min-height:1.3em}
+.scale{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 40px}
+#clues{font-size:clamp(1.25rem,calc(var(--u)*2.1),4.75rem);font-weight:800;color:var(--clue2)}
+/* Light plate behind the spiders and beetles. */
+#bugs{align-self:center;background:#8d9ac0;border-radius:18px;padding:0 .4em;font-size:clamp(2.5rem,calc(var(--u)*4),8.75rem);min-height:1.3em;line-height:1.3}
+.counter{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+
+.vaultbox svg{display:block;width:100%}
+.vault .door{transform-box:fill-box;transform-origin:left center;transition:transform 1.2s cubic-bezier(.5,0,.3,1)}
+.vault.open .door{transform:perspective(900px) rotateY(-80deg)}
+.vault .treasure{opacity:0;transition:opacity 1s .6s}
+.vault.open .treasure{opacity:1}
+.vault.open .openv{visibility:hidden}
+.vault .gap{margin:8px}
+.confetti{position:fixed;top:-40px;font-size:32px;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+#game{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;background:var(--sky);box-shadow:0 10px 30px var(--shadow);margin-top:8px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#world,#pad,#hud{touch-action:none}
+#world{position:absolute;left:0;bottom:0;height:100%;transform-origin:0 100%;will-change:transform}
+html:not([data-xmas]) .x-on,html[data-xmas] .x-off{display:none}
+html:not([data-xmas]){--snow:#4f9150}
+html:not([data-xmas])[data-theme="light"]{--snow:#6da05c}
+.ground{position:absolute;left:0;bottom:0;height:22%;background:linear-gradient(var(--snow) 0 16%,var(--soil) 16%)}
+.cloud{position:absolute;font-size:clamp(40px,6vw,90px);opacity:.7}
+.tree{position:absolute;bottom:21%;font-size:clamp(40px,6vw,90px)}
+.station{position:absolute;bottom:21%;width:150px;margin-left:-75px;text-align:center}
+.station .sign{display:inline-block;background:var(--dark);color:#ffd166;font-weight:900;border-radius:10px;padding:2px 12px;font-size:clamp(16px,2vw,26px);margin-bottom:4px;white-space:nowrap}
+.station .door{font-size:clamp(70px,9vw,130px);line-height:1;transition:.5s}
+.station.done .door{filter:saturate(0) brightness(1.4);opacity:.5}
+.station .star{position:absolute;top:-10px;right:10px;font-size:40px;display:none}
+.station.done .star{display:block;animation:pop .5s}
+@keyframes pop{from{transform:scale(0)}}
+#hero{position:absolute;bottom:21%;font-size:clamp(60px,8vw,110px);line-height:1;margin-left:-.5em;transition:transform .1s}
+#hero.walk{animation:bob .3s infinite alternate}
+@keyframes bob{to{margin-bottom:8px}}
+#hud{position:absolute;top:30px;left:12px;right:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-weight:900;font-size:clamp(1rem,calc(var(--u)*1.4),2.875rem);pointer-events:none;z-index:1}
+:where(html:not([data-xmas])) #hud{top:12px}
+#hud .pill{background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;white-space:nowrap;max-width:100%}
+#hud #score{white-space:normal;text-align:center;margin-left:auto}
+#pad{position:absolute;bottom:10px;right:12px;display:flex;gap:10px}
+#pad button{width:clamp(56px,calc(var(--u)*4.4),190px);height:clamp(56px,calc(var(--u)*4.4),190px);border-radius:50%;border:0;background:var(--pad);color:var(--dark);font-size:clamp(1.5rem,calc(var(--u)*2.2),5.625rem);font-weight:900;box-shadow:0 4px 0 #0003;touch-action:none}
+#modal{position:fixed;inset:var(--toph,0px) 0 var(--navh,0px) 0;z-index:8;background:var(--veil);display:none;align-items:center;justify-content:center;padding:14px}
+#modal.show{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+#mcard{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(12px,calc(var(--u)*1.6),56px);width:min(100%,max(960px,calc(var(--u)*60)));max-height:100%;overflow:auto;box-shadow:0 10px 40px #000a}
+#mq{margin-top:8px}
+#mopts{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+#mopts button{flex:1;min-width:120px;font-size:clamp(1.375rem,calc(var(--u)*2.5),5.375rem);font-weight:900;border:4px solid var(--line);border-radius:16px;background:var(--card2);color:var(--ink);padding:.2em}
+#mopts button.right{background:var(--okbg);border-color:var(--ok)}
+#mopts button.wrong{background:var(--badbg);border-color:var(--bad)}
+#mopts button.right::after{content:" ✔"}
+#mopts button.wrong::after{content:" ✖"}
+#mfb{font-size:clamp(1.1875rem,calc(var(--u)*1.9),3.875rem);font-weight:900;min-height:1.2em}
+#mfb.good{color:var(--clue)}
+#mfb.bad{color:var(--q)}
+#msteps{margin:8px 0;padding:0;list-style:none}
+#msteps li{font-size:clamp(1.1875rem,calc(var(--u)*1.9),4.125rem);font-weight:700;background:var(--stepbg);border-left:8px solid var(--gold);border-radius:10px;padding:6px 14px;margin:6px 0;animation:in .4s}
+#msteps li b{color:var(--q)}
+#pick,#finale{position:absolute;inset:0;z-index:4;overflow:auto;padding:10px;background:var(--solid);display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center}
+#pick{gap:14px}
+#pick>*,#finale>*{flex-shrink:0;max-width:100%}
+#pick.hide,#finale{display:none}
+#finale.show{display:flex;animation:fade .5s}
+#chars{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#chars button{background:var(--card2);color:var(--ink);border:4px solid var(--line);border-radius:22px;padding:10px 16px;font-weight:900;font-size:clamp(0.875rem,calc(var(--u)*1.2),2.375rem);box-shadow:0 6px 0 var(--shadow)}
+#chars button span{display:block;font-size:clamp(3.375rem,calc(var(--u)*5.2),11rem);line-height:1.25}
+#chars button:hover{border-color:var(--gold)}
+#pick .sub{font-size:clamp(0.9375rem,calc(var(--u)*1.4),2.875rem)}
+#lights{position:absolute;top:0;left:0;right:0;height:26px;display:flex;justify-content:space-around;pointer-events:none}
+#lights i{width:14px;height:20px;border-radius:50% 50% 45% 45%;margin-top:4px;animation:blink .8s infinite alternate}
+#snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-30px;color:#fff;animation:snowfall linear infinite;opacity:.6}
+@keyframes snowfall{to{transform:translateY(110vh) translateX(40px)}}
+.bird{position:absolute;font-size:clamp(28px,3.4vw,48px);animation:fly linear infinite}
+@keyframes fly{from{transform:translateX(-200px)}to{transform:translateX(100vw)}}
+#hero.punch{animation:lunge .28s ease-out}
+@keyframes lunge{40%{translate:var(--lx) -6px}100%{translate:0 0}}
+.fist{position:absolute;font-size:clamp(44px,5.4vw,76px);margin-left:-.5em;z-index:2;animation:fistgo .28s ease-out forwards;transform:scaleX(var(--fs))}
+@keyframes fistgo{0%{translate:0 0;opacity:1;scale:.6}60%{scale:1.3;opacity:1}100%{translate:var(--fx) 0;opacity:0;scale:1}}
+.crabfly{position:absolute;bottom:21%;font-size:clamp(40px,5vw,70px);margin-left:-.5em;animation:crabfly .9s ease-out forwards}
+@keyframes crabfly{to{translate:var(--dx) -320px;rotate:900deg;opacity:0}}
+.powtxt{position:absolute;bottom:38%;margin-left:-1.5em;font-size:clamp(30px,4vw,60px);font-weight:900;color:#ffd60a;-webkit-text-stroke:3px #c1121f;font-family:Impact,"Arial Black",sans-serif;animation:powt .8s ease-out forwards;z-index:3}
+@keyframes powt{0%{scale:.2;rotate:-15deg}30%{scale:1.4;rotate:8deg}100%{scale:1;translate:0 -40px;opacity:0}}
+#game.shake{animation:shake .25s}
+@keyframes shake{25%{translate:-8px 4px}50%{translate:7px -4px}75%{translate:-5px 2px}}
+.deco{position:absolute;bottom:21%;font-size:clamp(26px,3vw,44px);margin-left:-.5em;pointer-events:none}
+#dog{position:absolute;bottom:21%;font-size:clamp(52px,6vw,84px);margin-left:-.5em;text-align:center;line-height:1}
+#dog small{display:block;font-size:13px;font-weight:900;background:#8a5a2b;color:#fff;border-radius:8px;padding:1px 6px}
+.ball{display:inline-block;font-size:.45em;vertical-align:bottom}
+#hero.walk .ball{animation:roll .4s linear infinite}
+@keyframes roll{to{transform:rotate(-360deg)}}
+#hero.spin{animation:spin .6s}
+@keyframes spin{to{rotate:360deg}}
+#hero.hurt{animation:hurt .15s 4 alternate}
+@keyframes hurt{to{opacity:.2}}
+.coin{position:absolute;font-size:clamp(30px,3.6vw,50px);margin-left:-.5em;animation:float 1s infinite alternate}
+.coin.got{animation:got .4s forwards}
+@keyframes float{to{translate:0 -8px}}
+@keyframes got{to{transform:translateY(-80px) scale(1.6);opacity:0}}
+.crab{position:absolute;bottom:21%;font-size:clamp(40px,5vw,70px);margin-left:-.5em}
+.crab.dead{opacity:0;transition:opacity .3s}
+.pow{position:absolute;bottom:26%;font-size:clamp(50px,6vw,90px);margin-left:-.5em;animation:got .5s forwards}
+/* The ending scales by height too, so the replay button stays on screen. */
+.hand{display:inline-block;animation:sixA .45s infinite alternate ease-in-out}
+.hand.r{animation-name:sixB}
+@keyframes sixA{from{transform:translateY(-20px)}to{transform:translateY(16px)}}
+@keyframes sixB{from{transform:translateY(16px)}to{transform:translateY(-20px)}}
+@keyframes pulse{to{transform:scale(1.15)}}
+#finale .xmas{font-size:calc(clamp(20px,min(5vw,5vh),104px) * var(--zoom,1))}
+#finale h1{font-size:calc(clamp(22px,min(4.5vw,5.5vh),110px) * var(--zoom,1))}
+#finale .sub{margin:.2em 8px;font-size:calc(clamp(14px,min(2.4vw,2.8vh),52px) * var(--zoom,1))}
+#finale .memory{color:var(--muted);font-size:calc(clamp(13px,min(2vw,2.3vh),42px) * var(--zoom,1));margin-bottom:.6em}
+
+#top{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;gap:8px 12px;flex-wrap:wrap}
+#map{display:flex;gap:clamp(4px,calc(var(--u)*.7),26px);align-items:center;flex-wrap:wrap;min-width:0}
+.safe{--sc:var(--gold);display:flex;align-items:center;gap:clamp(4px,calc(var(--u)*.35),12px);padding:4px clamp(6px,calc(var(--u)*.8),26px);border:2px solid transparent;border-radius:999px;font-size:clamp(0.8125rem,calc(var(--u)*1.45),3.125rem)}
+.safe[data-safe="2"]{--sc:var(--violet)}
+.safe[data-safe="3"]{--sc:var(--mint)}
+.sname{font-weight:900;color:var(--muted);white-space:nowrap;margin-right:.2em}
+.safe.open .sname::before{content:"🔓 "}
+.dial{width:clamp(9px,calc(var(--u)*1.05),36px);height:clamp(9px,calc(var(--u)*1.05),36px);border-radius:50%;background:var(--line);font-size:0;font-weight:900;display:flex;align-items:center;justify-content:center;transition:.3s}
+.dial.on{background:var(--sc)}
+.safe.cur{background:var(--card);border-color:var(--sc)}
+.safe.cur .sname{color:var(--fg)}
+.safe.cur .dial{width:clamp(24px,calc(var(--u)*2.6),90px);height:clamp(30px,calc(var(--u)*3.1),108px);border-radius:.3em;background:#0b1428;color:#7486b3;font-size:clamp(1rem,calc(var(--u)*2),4.25rem)}
+.safe.cur .dial.on{background:var(--sc);color:var(--dark);animation:pop .4s}
+
+#tools{position:relative;display:flex;gap:8px;margin-left:auto}
+.tool{display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:40px;padding:.15em .6em;border:2px solid var(--line);border-radius:12px;background:transparent;font-weight:900;font-size:clamp(1rem,calc(var(--u)*1.6),3.375rem)}
+#tdisp{display:none;font-family:"Courier New",monospace;font-size:1.4em;line-height:1}
+#timerbtn.run{background:#0b1428;border-color:#0b1428;color:#7cffb2}
+#timerbtn.run #tdisp{display:inline}
+#timerbtn.end{background:#c22a37;border-color:#c22a37;color:#fff;animation:blink .6s infinite alternate}
+@keyframes blink{to{opacity:.5}}
+.pop{position:absolute;z-index:20;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;box-shadow:0 14px 34px #0008;padding:12px;overflow:auto}
+.pop[hidden]{display:none}
+.pop>*{flex-shrink:0}
+#timerpop,#menupop{top:calc(100% + 8px);right:0;gap:8px;width:max-content;max-width:calc(100vw - 16px)}
+#timerpop:not([hidden]){display:flex;flex-wrap:wrap;justify-content:flex-end}
+#menupop:not([hidden]){display:flex;flex-direction:column}
+.tb{background:var(--card2);color:var(--ink);border:0;border-radius:10px;padding:.45em .9em;min-height:40px;font-weight:800;font-size:clamp(0.9375rem,calc(var(--u)*1.2),2.5rem);text-align:left}
+#music.on{background:var(--mint);color:var(--dark)}
+.tb.ask{background:var(--bad);color:#fff}
+.help{max-width:24em;font-size:clamp(0.8125rem,calc(var(--u)*.9),1.875rem);line-height:1.5;color:var(--muted)}
+
+#nav{position:relative;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 20px 12px;gap:12px}
+#nav .btn{white-space:nowrap}
+.navmid{position:relative}
+#where{background:transparent;border:2px solid var(--line);border-radius:999px;min-height:36px;padding:.2em 1em;color:var(--muted);font-weight:800;font-size:clamp(0.875rem,calc(var(--u)*1),2.125rem);white-space:nowrap}
+#jump{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);max-height:70vh;overflow:auto}
+#dots{display:grid;grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:4px 14px}
+#dots button{background:transparent;border:0;border-left:5px solid var(--line);border-radius:6px;padding:.2em .7em;text-align:left;white-space:nowrap;font-weight:700;font-size:clamp(0.875rem,calc(var(--u)*1),2.125rem);color:var(--ink)}
+#dots button[data-safe="1"]{border-left-color:var(--gold)}
+#dots button[data-safe="2"]{border-left-color:var(--violet)}
+#dots button[data-safe="3"]{border-left-color:var(--mint)}
+#dots button.on{background:var(--card2)}
+#dots button span{display:inline-block;min-width:1.8em;color:var(--muted)}
+
+/* Riddle screens: the name is a small heading and the question is the largest line. */
+.slide[data-safe="1"]{--st:var(--s1)}
+.slide[data-safe="2"]{--st:var(--s2)}
+.slide[data-safe="3"]{--st:var(--s3)}
+.riddle>.tag{align-self:center;background:none;color:var(--st);padding:0;font-size:clamp(0.9375rem,calc(var(--u)*1.35),2.875rem)}
+.kw{flex:none;align-self:center;max-width:100%;text-align:center;color:var(--muted);font-size:clamp(0.8125rem,calc(var(--u)*1.05),2.25rem);font-weight:700;padding:2px 8px}
+.riddle .big{font-weight:600}
+.riddle .big b{font-weight:800}
+.riddle .big.q{font-size:clamp(1.25rem,calc(var(--u)*2.8),6.5rem);font-weight:800}
+.riddle .items,.riddle .bar{width:100%;max-width:max(600px,calc(var(--u)*62));align-self:center}
+.answer{position:relative}
+.hideans{position:absolute;top:2px;right:4px;width:32px;height:32px;padding:0;background:none;border:0;border-radius:8px;font-weight:900;font-size:1rem;line-height:1;opacity:.7}
+.riddle .answer{padding-left:36px;padding-right:36px}
+.panel.done>.actions{display:none}
+
+.emoji-hero{font-size:clamp(2.75rem,calc(var(--u)*5.6),11.875rem);line-height:1.25}
+.steps{display:flex;gap:18px;justify-content:center;align-items:stretch;flex-wrap:wrap;margin:6px 0}
+.step{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:10px 20px;max-width:max(320px,calc(var(--u)*40))}
+.step .n{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:clamp(1.0625rem,calc(var(--u)*1.6),3.375rem)}
+.step .notebook{margin:0;box-shadow:none}
+.step p{margin:0;text-align:left;font-size:clamp(1rem,calc(var(--u)*1.7),3.5rem);line-height:1.4}
+.path{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:.6em 0;font-weight:800;color:var(--muted);font-size:clamp(0.8125rem,calc(var(--u)*1.2),2.5rem)}
+.path span{border:2px solid var(--line);border-radius:999px;padding:.15em .8em;color:var(--fg)}
+.path .p1{border-color:var(--gold)}
+.path .p2{border-color:var(--violet)}
+.path .p3{border-color:var(--mint)}
+#start{font-size:clamp(1.125rem,calc(var(--u)*2),4.25rem)}
+
+.vaultwrap{display:flex;gap:18px clamp(20px,calc(var(--u)*5),180px);align-items:center;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.vaultbox{width:clamp(140px,min(26vw,42vh),760px)}
+.codebox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.code{display:flex;gap:10px}
+.code span{width:1.35em;height:1.6em;border-radius:.25em;background:#0b1428;border:3px solid #3b4d78;color:#ffd166;display:flex;align-items:center;justify-content:center;font-size:min(clamp(1.875rem,calc(var(--u)*5),10.625rem),11vw);font-weight:900;color:#7486b3}
+.code span.on{background:var(--gold);border-color:#ffd166;color:var(--dark)}
+
+#six{display:flex;align-items:flex-end;gap:10px;font-size:clamp(2.125rem,min(8vw,8vh),11.25rem);line-height:1;margin-top:16px}
+.sixtxt{font-size:clamp(1.375rem,min(5vw,4.5vh),6.25rem);font-weight:900;color:var(--brand);animation:pulse .45s infinite alternate}
+#codesdone,#review{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-weight:900;margin:.25em 0}
+#codesdone{font-size:calc(clamp(14px,min(2.2vw,2.5vh),46px) * var(--zoom,1))}
+#codesdone span{border:2px solid;border-radius:999px;padding:.1em .8em;letter-spacing:.08em}
+#codesdone .c1{color:var(--s1)}
+#codesdone .c2{color:var(--s2)}
+#codesdone .c3{color:var(--s3)}
+#review{font-size:calc(clamp(13px,min(2vw,2.3vh),40px) * var(--zoom,1))}
+#review button{background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:999px;min-height:34px;padding:.15em .9em;font-weight:800}
+#finale .actions{justify-content:center;margin:.3em 0 .5em}
+
+h2.tag{margin:0;line-height:1.3}
+[tabindex="-1"]:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.size{display:none;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:clamp(0.8125rem,calc(var(--u)*1),1.875rem)}
+.size output{min-width:3.2em;text-align:center}
+.size .tb{text-align:center;min-width:2.8em}
+.size.on{display:flex}
+@media (min-width:900px){.size{display:flex}}
+
+@media (max-width:600px){
+  #top{padding:6px 8px;gap:6px}
+  #map{gap:4px}
+  .safe{gap:3px;padding:3px 6px}
+  .sname{display:none}
+  .safe:not(.cur)::before{content:attr(data-safe);color:var(--muted);font-weight:900}
+  .safe.cur .dial{width:22px;height:30px;font-size:1rem}
+  .tool{min-height:38px;min-width:40px;padding:.1em .4em}
+  #stage{padding:0 8px}
+  .tag{font-size:0.875rem;padding:3px 12px}
+  .riddle>.tag{font-size:0.875rem;padding:0}
+  .kw{font-size:0.8125rem}
+  .solo{flex:1 0 auto;overflow:visible}
+  .items{grid-template-columns:repeat(3,1fr);gap:6px}
+  .item{padding:4px 2px;font-size:min(.8125rem,4.7vw);border-width:3px}
+  .item .e{font-size:1.875rem}
+  .kids{grid-template-columns:repeat(5,auto)}
+  .vis{overflow-wrap:anywhere}
+  .counter{gap:8px}
+  .counter .btn{font-size:0.875rem;padding:.45em .6em}
+  .counter .status{order:-1;width:100%}
+  #nav{gap:8px;padding:6px 8px 8px}
+  #nav .btn{font-size:0.9375rem;padding:.6em .7em}
+  #dots{grid-template-rows:none;grid-auto-flow:row}
+  #dots button{white-space:normal}
+  .steps{flex-direction:column;gap:8px;width:100%}
+  .step{max-width:none;padding:8px 12px}
+  .path{gap:4px;font-size:0.75rem}
+  .path span{padding:.1em .5em}
+  .vaultwrap{gap:10px;width:100%}
+  .vaultbox{width:clamp(120px,38vw,220px)}
+  #hud .keys,#gameslide>.tag{display:none}
+  #hud{font-size:0.875rem}
+  #game{border-radius:16px}
+  #pick{gap:8px}
+  #pick h2{font-size:1.25rem;margin:0}
+  #chars{gap:8px}
+  #chars button{flex:0 0 30%;padding:6px 4px;border-width:3px;border-radius:14px;font-size:0.8125rem}
+  #chars button span{font-size:2.75rem}
+}
+/* Phone on its side: compact bars, and a tall slide scrolls as a whole. A zoomed desktop window is
+   short too, but keeps the sizes above, or the zoom would end up shrinking the text. */
+@media (max-height:500px) and (pointer:coarse){
+  #gameslide>.tag,.emoji-hero{display:none}
+  .kids.grouped{font-size:min(1.375rem,8.5vw)}
+  .panel{padding:8px 12px;gap:4px}
+  .riddle .big{font-size:1.0625rem}
+  .riddle .big.q{font-size:1.1875rem}
+  .item{padding:2px 4px;font-size:0.75rem;border-width:3px}
+  .item .e{font-size:1.375rem;line-height:1.2}
+  .bar{height:18px}
+  .barlabel,.status,.cl,#clues,.tip,.kw{font-size:0.8125rem}
+  .vis{font-size:1.75rem}
+  .answer{font-size:1.0625rem;padding-top:4px;padding-bottom:4px}
+  .riddle .btn{font-size:0.9375rem}
+  #top{padding:4px 10px;gap:6px}
+  .sname{display:none}
+  .safe:not(.cur)::before{content:attr(data-safe);color:var(--muted);font-weight:900}
+  .safe{padding:1px 6px}
+  .safe.cur .dial{width:20px;height:26px;font-size:0.875rem}
+  .tool{min-height:32px}
+  .solo{flex:1 0 auto;overflow:visible}
+  #nav{padding:3px 10px 5px}
+  #nav .btn{padding:.3em .8em}
+  #where{min-height:30px}
+  #jump{max-height:65vh}
+  .vaultbox{width:clamp(110px,30vh,200px)}
+  .step{padding:4px 12px}
+  .step .notebook{font-size:0.875rem;padding:4px 12px}
+  #game{margin-top:0}
+  #hud{top:8px}
+  #hud .keys,#lights{display:none}
+  #pick{gap:4px}
+  #pick h2{font-size:1.125rem;margin:0}
+  #chars{gap:8px}
+  #chars button{padding:4px 8px;font-size:0.75rem;border-width:3px}
+  #chars button span{font-size:2.125rem}
+  #pick .sub{margin:0;font-size:0.8125rem}
+}
+@media (max-width:360px){
+  #nav{gap:4px;padding:6px 4px 8px}
+  #nav .btn{font-size:.875rem;padding:.6em .5em}
+  #where{padding:.2em .7em}
+  .emoji-hero{font-size:2.125rem}
+  .step .notebook{font-size:0.9375rem;padding:6px 12px}
+  .step p{font-size:0.875rem}
+  .safe{padding:2px 4px;gap:2px}
+  .safe.cur .dial{width:19px}
+}
+@media (hover:none) and (pointer:coarse){#hud .keys{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .coin.got{visibility:hidden}
+  .confetti,.crabfly,.powtxt,.fist,.pow,.bird,.flake{display:none}
+}
+</style>
+</head>
+<body>
+<div id="say" class="sr" aria-live="polite"></div>
+<div id="app">
+  <div id="top">
+    <div id="map" role="group" aria-label="Vault codes">
+      <div class="safe" data-safe="1" role="group" aria-label="Vault 1"><span class="sname">Vault 1</span><div class="dial" id="d0">?</div><div class="dial" id="d1">?</div><div class="dial" id="d2">?</div></div>
+      <div class="safe" data-safe="2" role="group" aria-label="Vault 2"><span class="sname">Vault 2</span><div class="dial c2" id="d3">?</div><div class="dial c2" id="d4">?</div><div class="dial c2" id="d5">?</div></div>
+      <div class="safe" data-safe="3" role="group" aria-label="Vault 3"><span class="sname">Vault 3</span><div class="dial c3" id="d6">?</div><div class="dial c3" id="d7">?</div><div class="dial c3" id="d8">?</div><div class="dial c3" id="d9">?</div><div class="dial c3" id="d10">?</div></div>
+    </div>
+    <div id="tools">
+      <button class="tool" id="timerbtn" aria-expanded="false" title="Timer" aria-label="Timer"><span aria-hidden="true">⏱&#xFE0E;</span><span id="tdisp">--:--</span></button>
+      <button class="tool" id="menubtn" aria-expanded="false" title="Teacher options" aria-label="Teacher options">⚙&#xFE0E;</button>
+      <div class="pop" id="timerpop" hidden><button class="tb" data-m="3">3 min</button><button class="tb" data-m="5">5 min</button><button class="tb" data-m="8">8 min</button><button class="tb" id="tstop" title="Stop the timer">✖ Stop</button></div>
+      <div class="pop" id="menupop" hidden>
+        <button class="tb" id="music">🎵<span class="lbl"> Music: OFF</span></button>
+        <button class="tb" id="theme">🌓 Light or dark theme</button>
+        <button class="tb" id="fs">⛶ Full screen</button>
+        <div class="size"><span>Text</span><button class="tb" id="smaller" aria-label="Smaller text">A−</button><output id="zoomv">100%</output><button class="tb" id="bigger" aria-label="Bigger text">A+</button></div>
+        <button class="tb" id="restart">↺ Start over (next class)</button>
+        <div class="help">← → change screens · Space shows the answer · M music · F full screen<br>In the game: ← → walk · ↑ jump · X punch · 1 2 3 answer</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stage">
+    <!-- 0 CAPA -->
+    <section class="slide center active">
+      <div class="emoji-hero" aria-hidden="true"><span class="x-on">🎄</span><span class="x-off">🕵️</span>🔐🔐<span class="x-on">🎅</span><span class="x-off">💎</span></div>
+      <h1>The Vault Riddle</h1>
+      <p class="sub">There are <b>3 vaults</b> and <b>11 riddles</b>. Each answer is one number of the secret code. 🕵️</p>
+      <div class="steps">
+        <div class="step"><b class="n">1</b><div class="notebook">In your notebook:<br><b>THE VAULT RIDDLE</b><br>1 to 11 (one number per line)</div></div>
+        <div class="step"><b class="n">2</b><p>Write the <b>calculation</b> and the <b>answer</b>. At the end, the game shows if your thinking was right!</p></div>
+      </div>
+      <div class="path"><span class="p1">Vault 1 · 3 riddles</span>→<span class="p2">Vault 2 · 3 riddles</span>→<span class="p3">Vault 3 · 5 riddles</span>→<span>🎮 Final game</span></div>
+      <button class="btn" id="start">Start →</button>
+      <p class="home"><a href="https://iamfabri.com/">← iamfabri.com</a> · <a href="https://iamfabri.com/privacy/">Privacy</a> · <a href="https://iamfabri.com/contact/">Contact</a></p>
+    </section>
+
+    <!-- 1 MOCHILA -->
+    <section class="slide">
+      <h2 class="tag">VAULT 1 · RIDDLE 1 · The Trip Backpack 🎒</h2><div class="kw">📖 Key words: backpack = <span lang="pt-BR">mochila</span> · up to = <span lang="pt-BR">até</span> · choose = <span lang="pt-BR">escolha</span> · left = <span lang="pt-BR">faltando</span> · weight = <span lang="pt-BR">peso</span></div>
+      <div class="panel solo">
+          <div class="big">The backpack holds up to <b>20 kg</b>. Choose 3 items. Don't go over 20 kg!</div>
+          <div class="items" id="items"></div>
+          <div class="bar"><div class="fill" id="fill"></div><div class="barlabel" id="barlabel">0 kg of 20 kg</div></div>
+          <div class="status" id="status" role="status">Tap the items to try.</div>
+          <div class="big q">❓ You choose <b>Water bottle + Sleeping bag + Book</b>. How many kilos are <u>left</u> to reach 20 kg?</div>
+          <div class="actions"><button class="btn" id="rev1">Show answer</button></div>
+          <div class="answer" id="ans1">4 + 7 + 2 = 13 kg<br>20 − 13 = <b>7 kg</b><br>Digit: <span class="digit">7</span></div>
+      </div>
+    </section>
+
+    <!-- 2 GRUPOS -->
+    <section class="slide">
+      <h2 class="tag">VAULT 1 · RIDDLE 2 · Classroom Groups 👫</h2><div class="kw">📖 Key words: students = <span lang="pt-BR">alunos</span> · groups = <span lang="pt-BR">grupos</span> · each = <span lang="pt-BR">cada</span> · how many = <span lang="pt-BR">quantos</span></div>
+      <div class="panel solo">
+        <div class="big">There are <b>20 students</b> in the classroom. They make groups with <b>5 students</b> in each group.</div>
+        <div class="big q">❓ How many groups can they make?</div>
+        <div id="kids" class="kids"></div>
+        <div class="actions"><button class="btn" id="rev2">Make the groups</button><button class="btn sec" id="reset2">Undo</button></div>
+        <div class="answer" id="ans2">20 ÷ 5 = <b>4 groups</b><br>Digit: <span class="digit">4</span></div>
+      </div>
+    </section>
+
+    <!-- 3 RELÓGIO -->
+    <section class="slide">
+      <h2 class="tag">VAULT 1 · RIDDLE 3 · The School Bell ⏰</h2><div class="kw">📖 Key words: bell = <span lang="pt-BR">sinal</span> · rings = <span lang="pt-BR">toca</span> · every = <span lang="pt-BR">a cada</span> · ring = <span lang="pt-BR">toque</span> · what time = <span lang="pt-BR">que horas</span></div>
+      <div class="panel solo">
+        <div class="big">The bell rings <b>every 10 minutes</b>. It rang at <b>8:00</b>.</div>
+        <div class="big q">❓ What time is the <u>5th ring</u> after 8:00?</div>
+        <div class="clock">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="94" style="fill:var(--track)" stroke="currentColor" stroke-width="8"/><g id="ticks"></g>
+            <line id="hh" x1="100" y1="100" x2="100" y2="55" stroke="currentColor" stroke-width="9" stroke-linecap="round" style="transition:transform .8s;transform-origin:100px 100px;transform:rotate(240deg)"/>
+            <line id="mm" x1="100" y1="100" x2="100" y2="28" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round" style="transition:transform .8s;transform-origin:100px 100px"/>
+            <circle cx="100" cy="100" r="8" fill="currentColor"/>
+          </svg>
+          <div><div id="digital" class="digital">08:00</div><div id="rings" class="rings"></div></div>
+        </div>
+        <div class="actions"><button class="btn" id="ring">🔔 Ring the bell</button><button class="btn sec" id="reset3">Restart</button></div>
+        <div class="answer" id="ans3">8:10 → 8:20 → 8:30 → 8:40 → <b>8:50 (5th)</b><br>Digit (tens of 8:<b>5</b>0): <span class="digit">5</span></div>
+      </div>
+    </section>
+
+    <!-- 4 COFRE 1 -->
+    <section class="slide center vault" data-v="1">
+      <h2>🔐 Vault 1: open it with the code!</h2>
+      <div class="vaultwrap"><div class="vaultbox"></div><div class="codebox"></div></div>
+      <div class="gap"><button class="btn openv" id="open1" disabled>🔓 Open Vault 1</button></div>
+      <div class="sub vmsg" role="status">Solve riddles 1, 2 and 3 to unlock the code.</div>
+    </section>
+
+    <!-- 5 CAPA COFRE 2 -->
+    <section class="slide center">
+      <span class="tag c2 mid">PART 2</span>
+      <div class="emoji-hero" aria-hidden="true">🟣🔐</div>
+      <h1>Vault 2: the expert detectives' vault</h1>
+      <p class="sub">Now the riddles have <b>more than one step</b>. Think before you calculate!</p>
+      <div class="notebook">Detective tip:<br>1️⃣ What do I know? &nbsp;2️⃣ What is the question?<br>3️⃣ What do I calculate first?</div>
+    </section>
+
+    <!-- 6 TROCO -->
+    <section class="slide">
+      <h2 class="tag c2">VAULT 2 · RIDDLE 4 · The Stationery Shop 🛒</h2><div class="kw">📖 Key words: bill = <span lang="pt-BR">nota</span> · bought = <span lang="pt-BR">comprou</span> · change = <span lang="pt-BR">troco</span> · spent = <span lang="pt-BR">gastou</span> · notebook = <span lang="pt-BR">caderno</span> · ruler = <span lang="pt-BR">régua</span> · eraser = <span lang="pt-BR">borracha</span></div>
+      <div class="panel solo">
+          <div class="big">Pedro has a <b>$20</b> bill 💵. At the stationery shop:</div>
+          <div class="items" id="shop"></div>
+          <div class="status" id="shopst" role="status">Tap the products to go shopping.</div>
+          <div class="big q">❓ Pedro bought <b>1 notebook</b>, <b>1 ruler</b> and <b>1 eraser</b>. How much <u>change</u> does he get?</div>
+          <div class="tip">Two calculations: first the total, then the change.</div>
+          <div class="actions"><button class="btn" id="rev4">Show answer</button></div>
+          <div class="answer" id="ans4">8 + 4 + 2 = $14<br>20 − 14 = <b>$6</b><br>Digit: <span class="digit c2">6</span></div>
+      </div>
+    </section>
+
+    <!-- 7 PATAS -->
+    <section class="slide">
+      <h2 class="tag c2">VAULT 2 · RIDDLE 5 · Bugs in the Vault 🕷️🪲</h2><div class="kw">📖 Key words: spiders = <span lang="pt-BR">aranhas</span> · beetles = <span lang="pt-BR">besouros</span> · legs = <span lang="pt-BR">patas</span> · in total = <span lang="pt-BR">ao todo</span> · some = <span lang="pt-BR">alguns</span></div>
+      <div class="panel solo">
+        <div class="big">Inside the vault there are <b>3 spiders</b> 🕷️ (8 legs each) and some <b>beetles</b> 🪲 (6 legs each).<br>In total, there are <b>42 legs</b>.</div>
+        <div class="big q">❓ How many beetles are in the vault?</div>
+        <div id="bugs"></div>
+        <div class="counter">
+          <button class="btn sec" id="bminus">− beetle</button>
+          <div class="status" id="bugst" role="status"></div>
+          <button class="btn sec" id="bplus">+ beetle</button>
+        </div>
+        <div class="actions"><button class="btn" id="rev5">Show answer</button></div>
+        <div class="answer" id="ans5">8 + 8 + 8 = 24 spider legs<br>42 − 24 = 18 legs left → 6 + 6 + 6 = 18<br><b>3 beetles</b> · Digit: <span class="digit c2">3</span></div>
+      </div>
+    </section>
+
+    <!-- 8 BALANÇA -->
+    <section class="slide">
+      <h2 class="tag c2">VAULT 2 · RIDDLE 6 · The Market Scale ⚖️</h2><div class="kw">📖 Key words: watermelon = <span lang="pt-BR">melancia</span> · pineapple = <span lang="pt-BR">abacaxi</span> · apple = <span lang="pt-BR">maçã</span> · weighs = <span lang="pt-BR">pesa</span> · the same as = <span lang="pt-BR">o mesmo que</span></div>
+      <div class="panel solo">
+        <div class="scale">
+          <div><div class="vis">🍉 ⚖️ 🍍🍍🍍</div><div class="big">1 watermelon weighs the same<br>as 3 pineapples</div></div>
+          <div><div class="vis">🍍 ⚖️ 🍎🍎🍎</div><div class="big">1 pineapple weighs the same<br>as 3 apples</div></div>
+        </div>
+        <div class="big">Each apple 🍎 weighs <b>1 kg</b>.</div>
+        <div class="big q">❓ How many kilos does the watermelon weigh?</div>
+        <div id="clues"></div>
+        <div class="actions"><button class="btn sec" id="clue">💡 Next clue</button><button class="btn" id="rev6">Show answer</button></div>
+        <div class="answer" id="ans6">1 pineapple = 3 apples = 3 kg<br>1 watermelon = 3 pineapples = 3 + 3 + 3 = <b>9 kg</b> · Digit: <span class="digit c2">9</span></div>
+      </div>
+    </section>
+
+    <!-- 9 COFRE 2 -->
+    <section class="slide center vault" data-v="2">
+      <h2>🟣 Vault 2: open it with the code!</h2>
+      <div class="vaultwrap"><div class="vaultbox"></div><div class="codebox"></div></div>
+      <div class="gap"><button class="btn openv" id="open2" disabled>🔓 Open Vault 2</button></div>
+      <div class="sub vmsg" role="status">Solve riddles 4, 5 and 6 to unlock the code.</div>
+    </section>
+
+    <!-- 10 CAPA COFRE 3 -->
+    <section class="slide center">
+      <span class="tag c3 mid">VAULT 3 · THE 5-NUMBER CODE</span>
+      <div class="emoji-hero" aria-hidden="true">🟢🔐👑</div>
+      <h1>The last vault: the Detective King's vault</h1>
+      <p class="sub">5 riddles, 5 numbers. Read <b>twice</b> before you calculate!</p>
+    </section>
+
+    <section class="slide">
+      <h2 class="tag c3">VAULT 3 · RIDDLE 7 · The Stickers 🃏</h2><div class="kw">📖 Key words: stickers = <span lang="pt-BR">figurinhas</span> · had = <span lang="pt-BR">tinha</span> · got = <span lang="pt-BR">ganhou</span> · gave = <span lang="pt-BR">deu</span> · brother = <span lang="pt-BR">irmão</span> · break time = <span lang="pt-BR">recreio</span></div>
+      <div class="panel solo">
+        <div class="vis">🃏🃏🃏 ➕ 🃏 ➖ 🃏</div>
+        <div class="big">Ana had <b>15 stickers</b>. At break time, she got <b>9</b> from a friend. Then she gave <b>16</b> to her brother.</div>
+        <div class="big q">❓ How many stickers does Ana have now?</div>
+        <div class="cl" id="cl7" data-h="First: how many did she have after she got more?|15 + 9 = 24"></div>
+        <div class="actions"><button class="btn sec clb" data-n="7">💡 Clue</button><button class="btn" id="rev7" data-d="8">Show answer</button></div>
+        <div class="answer" id="ans7">15 + 9 = 24<br>24 − 16 = <b>8 stickers</b> · Digit: <span class="digit c3">8</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2 class="tag c3">VAULT 3 · RIDDLE 8 · The Bead Necklace 📿</h2><div class="kw">📖 Key words: necklace = <span lang="pt-BR">colar</span> · beads = <span lang="pt-BR">bolinhas</span> · pattern = <span lang="pt-BR">padrão</span> · red = <span lang="pt-BR">vermelha</span> · blue = <span lang="pt-BR">azul</span> · whole = <span lang="pt-BR">inteiro</span></div>
+      <div class="panel solo">
+        <div class="vis">🔴🔵🔵🔴🔵🔵🔴🔵🔵 …</div>
+        <div class="big">The necklace always follows the same pattern: <b>1 red, 2 blue</b>. The whole necklace has <b>12 beads</b>.</div>
+        <div class="big q">❓ How many <u>red</u> beads are on the necklace?</div>
+        <div class="cl" id="cl8" data-h="Each part of the pattern has 3 beads: 🔴🔵🔵|How many parts of 3 fit in 12?"></div>
+        <div class="actions"><button class="btn sec clb" data-n="8">💡 Clue</button><button class="btn" id="rev8" data-d="4">Show answer</button></div>
+        <div class="answer" id="ans8">🔴🔵🔵 | 🔴🔵🔵 | 🔴🔵🔵 | 🔴🔵🔵<br>12 ÷ 3 = 4 → <b>4 red beads</b> · Digit: <span class="digit c3">4</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2 class="tag c3">VAULT 3 · RIDDLE 9 · Bags of Candy 🍬</h2><div class="kw">📖 Key words: bag = <span lang="pt-BR">pacote</span> · candies = <span lang="pt-BR">balas</span> · bought = <span lang="pt-BR">comprou</span> · ate = <span lang="pt-BR">comeu</span> · left = <span lang="pt-BR">sobraram</span></div>
+      <div class="panel solo">
+        <div class="vis">🛍️🛍️🛍️🛍️</div>
+        <div class="big">Each bag has <b>5 candies</b>. The class bought <b>4 bags</b> and ate <b>13 candies</b>.</div>
+        <div class="big q">❓ How many candies are left?</div>
+        <div class="cl" id="cl9" data-h="First: how many candies are in the 4 bags?|4 × 5 = 20"></div>
+        <div class="actions"><button class="btn sec clb" data-n="9">💡 Clue</button><button class="btn" id="rev9" data-d="7">Show answer</button></div>
+        <div class="answer" id="ans9">4 × 5 = 20 candies<br>20 − 13 = <b>7 candies</b> · Digit: <span class="digit c3">7</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2 class="tag c3">VAULT 3 · RIDDLE 10 · How Old Are They? 🎂</h2><div class="kw">📖 Key words: years old = <span lang="pt-BR">anos de idade</span> · older than = <span lang="pt-BR">mais velho que</span> · together = <span lang="pt-BR">juntos</span> · how old = <span lang="pt-BR">quantos anos</span></div>
+      <div class="panel solo">
+        <div class="vis">👦 ➕ 👧 = 1️⃣5️⃣</div>
+        <div class="big">Lucas is <b>3 years older</b> than Bia. Together, their ages add up to <b>15</b>.</div>
+        <div class="big q">❓ How old is Bia?</div>
+        <div class="cl" id="cl10" data-h="Try it: if Bia is 5, Lucas is 8. 5 + 8 = 13… not enough!|Take away the extra 3 years: 15 − 3 = 12. Split it equally."></div>
+        <div class="actions"><button class="btn sec clb" data-n="10">💡 Clue</button><button class="btn" id="rev10" data-d="6">Show answer</button></div>
+        <div class="answer" id="ans10">15 − 3 = 12 → 12 ÷ 2 = 6<br>Bia is <b>6</b>, Lucas is 9 (6 + 9 = 15 ✔) · Digit: <span class="digit c3">6</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h2 class="tag c3">VAULT 3 · RIDDLE 11 · The Party Pizza 🍕</h2><div class="kw">📖 Key words: slices = <span lang="pt-BR">pedaços</span> · cut = <span lang="pt-BR">cortada</span> · friends = <span lang="pt-BR">amigos</span> · ate = <span lang="pt-BR">comeram</span> · each = <span lang="pt-BR">cada um</span></div>
+      <div class="panel solo">
+        <div class="vis">🍕 = 8 slices</div>
+        <div class="big">The pizza was cut into <b>8 slices</b>. <b>3 friends</b> ate <b>2 slices each</b>.</div>
+        <div class="big q">❓ How many slices are left?</div>
+        <div class="cl" id="cl11" data-h="First: how many slices did the 3 friends eat together?|3 × 2 = 6"></div>
+        <div class="actions"><button class="btn sec clb" data-n="11">💡 Clue</button><button class="btn" id="rev11" data-d="2">Show answer</button></div>
+        <div class="answer" id="ans11">3 × 2 = 6 slices eaten<br>8 − 6 = <b>2 slices</b> · Digit: <span class="digit c3">2</span></div>
+      </div>
+    </section>
+
+    <!-- 16 COFRE 3 -->
+    <section class="slide center vault" data-v="3">
+      <h2>🟢 Vault 3: open it with the code!</h2>
+      <div class="vaultwrap"><div class="vaultbox"></div><div class="codebox"></div></div>
+      <div class="gap"><button class="btn openv" id="open3" disabled>🔓 Open Vault 3</button></div>
+      <div class="sub vmsg" role="status">Solve riddles 7 to 11 to unlock the code.</div>
+    </section>
+
+    <!-- 17 JOGO -->
+    <section class="slide" id="gameslide">
+      <h2 class="tag c3">🎮 FINAL GAME · Detective Replay</h2>
+      <div id="game" tabindex="-1">
+        <div id="world" aria-hidden="true"></div><div id="lights" aria-hidden="true"></div><div id="snow" aria-hidden="true"></div>
+        <div id="hud"><span class="pill keys">← → walk · ↑ jump · X punch 👊</span><span class="pill" id="coins">🪙 0</span><span class="pill" id="score">⭐ 0 / 11</span></div>
+        <div id="pad"><button id="pl" aria-label="Left">◀</button><button id="pj" aria-label="Jump">▲</button><button id="pr" aria-label="Right">▶</button><button id="pp" aria-label="Punch">👊</button></div>
+        <div id="modal"><div id="mcard" role="dialog" aria-labelledby="mtag mq" tabindex="-1">
+          <div class="tag" id="mtag">DOOR 1</div>
+          <div class="big" id="mq"></div>
+          <div class="tip">Class, vote! What answer did you find in your notebook?</div>
+          <div id="mopts"></div>
+          <div id="mfb"></div>
+          <ul id="msteps"></ul>
+          <div class="actions"><button class="btn" id="mnext" style="display:none">▶ Next step</button><button class="btn go" id="mgo" style="display:none">✔ Continue the adventure</button></div>
+        </div></div>
+        <div id="pick"><h2>Choose your character! 🎮</h2><div id="chars"></div><p class="sub">Magrela comes too! Get 🪙 and 🍝, jump or punch 👊 the 🦀!</p></div>
+        <div id="finale"><div id="six"><span class="hand l" aria-hidden="true">✋</span><span id="finhero">🕵️</span><span class="hand r" aria-hidden="true">✋</span></div><div class="sixtxt">6️⃣ 7️⃣ !</div><div class="xmas"><span class="x-on">🎄🎅🎁 Merry Christmas! 🎁🎅🎄</span><span class="x-off">🎉 Every vault is open! 🎉</span></div><h1>Mission complete, detectives! 🏆</h1><p class="sub" id="finsc"></p><div id="codesdone"></div><div id="review"></div><p class="sub memory">🐾 In memory of Magrela, who kept so many of us company at school.</p><div class="actions"><button class="btn sec" id="replay">🔁 Play again</button><button class="btn" id="toextra">⭐ Extra challenge →</button></div></div>
+      </div>
+    </section>
+
+    <!-- 18 DESAFIO EXTRA -->
+    <section class="slide center">
+      <span class="tag mid">⭐ EXTRA CHALLENGE</span>
+      <h2>Now it's your turn to create a riddle!</h2>
+      <div class="notebook">In your notebook, write a <b>riddle in English with 2 calculations</b><br>(like the shop or the bugs riddle).<br>Swap with a classmate and solve theirs! 🤝</div>
+      <p class="sub">Finished? Write <i>"How did I think?"</i> for one riddle. ✏️</p>
+    </section>
+  </div>
+
+  <div id="nav">
+    <button class="btn sec" id="prev">← Back</button>
+    <div class="navmid">
+      <button id="where" aria-expanded="false" title="Go to a screen" aria-label="Go to a screen">☰ <span id="pos"></span></button>
+      <div class="pop" id="jump" hidden><div id="dots"></div></div>
+    </div>
+    <button class="btn" id="next">Next →</button>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+
+  /* ======= MÚSICA (sintetizada no navegador) ======= */
+  var AC=null,MASTER=null,NOISE=null,musicOn=false,nextT=0,stp=0,mTimer=null;
+  function ac(){
+    if(!AC){try{
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      MASTER=AC.createGain();MASTER.gain.value=.45;MASTER.connect(AC.destination);
+      NOISE=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);var a=NOISE.getChannelData(0);for(var i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+    }catch(e){AC=null}}
+    if(AC&&AC.state==='suspended')AC.resume();
+    return AC;
+  }
+  function hz(m){return 440*Math.pow(2,(m-69)/12)}
+  function tone(m,t,d,type,vol){
+    var o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+d+.05);
+  }
+  function hit(t,d,vol,freq){
+    var s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NOISE;
+    f.type='highpass';f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    s.connect(f);f.connect(g);g.connect(MASTER);s.start(t);s.stop(t+d+.02);
+  }
+  function kick(t){
+    var o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);
+    g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+.25);
+  }
+  // Tema "Detetive do Cofre": C – Am – F – G, duas frases de 4 compassos (colcheias)
+  var MEL=[72,76,79,76,72,76,79,84, 81,79,76,72,76,0,74,72, 69,72,77,72,81,79,77,76, 74,0,74,76,79,0,77,74,
+           76,0,76,79,84,0,83,81, 81,0,76,0,72,74,76,0, 77,76,77,81,79,77,76,74, 79,81,83,0,84,0,0,0];
+  var ROOT=[48,45,41,43];
+  function step(i,t){
+    var len=.5*60/(cur===GAME?165:145),bar=Math.floor(i/8)%4,b=i%8,m=MEL[i%64];
+    if(m)tone(m,t,len*.9,'square',.07);
+    tone(ROOT[bar]+(b%2?12:0),t,len*.85,'triangle',.22);
+    if(b===0||b===4)kick(t);
+    if(b===2||b===6)hit(t,.12,.25,1500);
+    hit(t,.04,.08,7000);
+    return len;
+  }
+  function sched(){while(nextT<AC.currentTime+.15){nextT+=step(stp++,nextT)}}
+  function musicToggle(){
+    if(!ac())return;
+    musicOn=!musicOn;
+    var b=$('#music');b.querySelector('.lbl').textContent=' Music: '+(musicOn?'ON':'OFF');b.classList.toggle('on',musicOn);
+    if(musicOn){nextT=AC.currentTime+.05;stp=0;mTimer=setInterval(sched,25)}else{clearInterval(mTimer)}
+  }
+  function sfx(k){
+    if(!AC)return;var t=AC.currentTime+.01;
+    var S={ok:[[72,0],[76,.08],[79,.16],[84,.24]],bad:[[64,0],[60,.15],[55,.3]],pow:[[40,0],[33,.04],[28,.08]],swoosh:[[84,0],[79,.03],[72,.06]],blip:[[88,0]],jump:[[67,0],[74,.05]],coin:[[83,0],[88,.06]],end:[[84,0],[79,.3],[84,.6],[79,.9],[84,1.2]],
+           fan:[[72,0],[72,.12],[72,.24],[79,.36],[76,.6],[79,.72],[84,.84]],
+           '67':[[78,0],[79,.45],[78,.9],[79,1.35],[78,1.8],[79,2.25]]}[k]||[];
+    S.forEach(function(n){tone(n[0],t+n[1],k==='fan'||k==='67'?.3:.16,k==='bad'?'sawtooth':'square',.12)});
+  }
+  document.addEventListener('pointerdown',ac,true);
+  document.addEventListener('keydown',ac,true);
+  document.getElementById('music').addEventListener('click',musicToggle);
+  /* A hidden tab pauses the audio clock, so the music resumes where it stopped. */
+  document.addEventListener('visibilitychange',function(){if(AC){if(document.hidden)AC.suspend();else AC.resume()}});
+
+  /* tema e tela cheia */
+  var root=document.documentElement;
+  function paintTheme(){document.querySelector('meta[name="theme-color"]').content=root.getAttribute('data-theme')==='light'?'#c9c2b1':'#121b31'}
+  $('#theme').addEventListener('click',function(){
+    var light=root.getAttribute('data-theme')!=='light';
+    if(light)root.setAttribute('data-theme','light');else root.removeAttribute('data-theme');
+    try{localStorage.setItem('vault-theme',light?'light':'dark')}catch(e){}
+    paintTheme();
+  });
+  paintTheme();
+  if(!root.requestFullscreen)$('#fs').hidden=true;
+  $('#fs').addEventListener('click',function(){if(document.fullscreenElement)document.exitFullscreen();else root.requestFullscreen().catch(function(){})});
+  var zoom=1;
+  try{zoom=+localStorage.getItem('vault-zoom')||1}catch(e){}
+  /* Type is sized from the screen, which would cancel the browser's own zoom and default font size,
+     so both are measured here. A zoom level is accepted only if what is left of the pixel ratio is a
+     system display scale and the window is tall enough, so a browser side panel is not taken for zoom. */
+  function browserZoom(){
+    if(window.top!==window||!matchMedia('(pointer:fine)').matches)return 1;
+    var w=outerWidth/innerWidth,h=outerHeight/innerHeight,dpr=devicePixelRatio;
+    return [.5,.67,.75,.8,.9,1.1,1.25,1.5,1.75,2,2.5,3,4,5].filter(function(z){
+      return Math.abs(w/z-1)<.05&&h>z*.95&&[1,1.25,1.5,1.75,2,2.25,2.5,3].some(function(os){return Math.abs(dpr/z-os)<.02});
+    })[0]||1;
+  }
+  function applyZoom(){
+    var font=parseFloat(getComputedStyle(root).fontSize)/16||1;
+    root.style.setProperty('--zoom',zoom*browserZoom()*font);
+  }
+  function setZoom(z){
+    zoom=Math.max(1,Math.min(2,z));applyZoom();$('#zoomv').textContent=Math.round(zoom*100)+'%';
+    $('.size').classList.toggle('on',zoom>1);
+    try{localStorage.setItem('vault-zoom',zoom)}catch(e){}
+  }
+  window.addEventListener('resize',applyZoom);window.addEventListener('load',applyZoom);
+  $('#smaller').addEventListener('click',function(){setZoom(zoom-.25)});
+  $('#bigger').addEventListener('click',function(){setZoom(zoom+.25)});
+  setZoom(zoom);
+  (function(){
+    var b=$('#restart'),label=b.textContent,asked=null;
+    b.addEventListener('click',function(){
+      if(asked){location.reload();return}
+      b.textContent='Erase the progress? Tap again';b.classList.add('ask');say(b.textContent);
+      asked=setTimeout(function(){asked=null;b.textContent=label;b.classList.remove('ask')},4000);
+    });
+  })();
+  /* A button clicked with the mouse gives the focus back, so Space keeps revealing the answer. */
+  document.addEventListener('click',function(e){var b=e.detail&&e.target.closest('button');if(b)b.blur()});
+
+  /* A keyboard press that hides or disables its own button moves the focus somewhere useful. */
+  document.addEventListener('click',function(e){
+    var b=!e.detail&&e.target.closest('button');
+    if(!b)return;
+    setTimeout(function(){
+      var lost=document.activeElement===document.body||document.activeElement===b;
+      if(!lost||(!b.disabled&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'))return;
+      var slide=slides[cur], to=slide.querySelector('.panel.done .answer.show')||(b.disabled&&b.parentNode.querySelector('.btn:not(:disabled)'))||slide;
+      if(!to.matches('button'))to.tabIndex=-1;
+      to.focus({preventScroll:true});
+    },0);
+  });
+
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var GAME=slides.indexOf($('#gameslide'));
+  var cur=0, solved=[0,0,0,0,0,0,0,0,0,0,0];
+  var dots=$('#dots');
+  /* For each screen: the vault it belongs to (0 for the start and the end) and, on riddle screens, the riddle number. */
+  var SAFE=[],ENIG={},SLIDE=[];
+  ['#ans1','#ans2','#ans3','#ans4','#ans5','#ans6','#ans7','#ans8','#ans9','#ans10','#ans11'].forEach(function(id,i){var n=slides.indexOf($(id).closest('.slide'));ENIG[n]=i;SLIDE[i]=n});
+  (function(){var v=1;slides.forEach(function(s,i){SAFE[i]=i===0||v>3?0:v;if(s.classList.contains('vault'))v++})})();
+  function screenName(i){
+    var s=slides[i];
+    if(i===0)return '🏠 Start';
+    if(i in ENIG)return s.querySelector('.tag').textContent.split('·').slice(1).join('·').trim();
+    var h=s.querySelector('h1')||(s.classList.contains('vault')&&s.querySelector('h2'))||s.querySelector('.tag');
+    return h.textContent;
+  }
+  slides.forEach(function(s,i){
+    if(SAFE[i])s.setAttribute('data-safe',SAFE[i]);
+    if(i in ENIG)s.classList.add('riddle');
+    var d=document.createElement('button');if(SAFE[i])d.setAttribute('data-safe',SAFE[i]);
+    d.innerHTML='<span>'+(i+1)+'</span>';d.appendChild(document.createTextNode(screenName(i)));
+    d.addEventListener('click',function(){go(i)});dots.appendChild(d);
+  });
+  var POPS=[['#timerbtn','#timerpop'],['#menubtn','#menupop'],['#where','#jump']];
+  function closePops(){POPS.forEach(function(p){
+    var back=$(p[1]).contains(document.activeElement);
+    $(p[1]).hidden=true;$(p[0]).setAttribute('aria-expanded','false');
+    if(back)$(p[0]).focus({preventScroll:true});
+  })}
+  /* A zoomed window can be smaller than a pop-up: keep it inside the window and let it scroll. */
+  function fitPop(m){
+    m.style.maxHeight=m.style.marginLeft='';
+    var r=m.getBoundingClientRect(),room=m.id==='jump'?r.bottom-8:innerHeight-r.top-8;
+    if(r.height>room)m.style.maxHeight=room+'px';
+    if(r.left<8)m.style.marginLeft=(8-r.left)+'px';
+  }
+  POPS.forEach(function(p){$(p[0]).addEventListener('click',function(){var open=$(p[1]).hidden;closePops();$(p[1]).hidden=!open;$(p[0]).setAttribute('aria-expanded',open);if(open)fitPop($(p[1]))})});
+  document.addEventListener('pointerdown',function(e){if(!e.target.closest('.pop,#timerbtn,#menubtn,#where'))closePops()});
+  /* "Next" is highlighted only once the screen's task is done. */
+  function nextState(){
+    var s=slides[cur],done=true;
+    if(cur in ENIG)done=!!solved[ENIG[cur]];
+    else if(s.classList.contains('vault'))done=s.classList.contains('open');
+    else if(cur===GAME)done=G.over;
+    $('#next').classList.toggle('sec',!done);
+  }
+
+  function go(n){
+    [].forEach.call(document.querySelectorAll('.confetti'),function(c){c.remove()});
+    cur=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur);if(i===cur)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
+    /* The digits of the current vault are shown, except where the safe already shows them large. */
+    var v=slides[cur].classList.contains('vault')||cur===GAME?0:SAFE[cur];
+    document.querySelectorAll('.safe').forEach(function(e){e.classList.toggle('cur',+e.getAttribute('data-safe')===v)});
+    $('#pos').textContent=(cur+1)+' / '+slides.length;
+    $('#where').setAttribute('aria-label','Go to a screen, '+(cur+1)+' of '+slides.length);
+    $('#prev').disabled=cur===0; $('#next').disabled=cur===slides.length-1;
+    $('#prev').style.visibility=cur===0?'hidden':'';
+    keys.l=keys.r=false;closePops();nextState();
+  }
+  $('#start').addEventListener('click',function(){go(1)});
+  function say(text){var box=$('#say');box.textContent='';setTimeout(function(){box.textContent=text},60)}
+  /* Shows an answer and scrolls to it when the screen is too short for the whole slide. */
+  function reveal(id){
+    var a=$(id);a.classList.add('show');
+    if(a.querySelector('.hideans'))a.closest('.panel').classList.add('done');
+    say(a.innerHTML.replace(/<button[\s\S]*?<\/button>/g,'').replace(/<br>/g,'. ').replace(/<[^>]+>/g,''));
+    setTimeout(function(){[a.closest('.panel'),a.closest('.slide')].forEach(function(box){
+      var low=a.getBoundingClientRect().bottom-box.getBoundingClientRect().bottom;
+      if(low>0)box.scrollTop+=low+12;
+    })},450);
+  }
+  function solve(i,digit){
+    if(solved[i])return;
+    solved[i]=1;sfx('ok');
+    var d=$('#d'+i); d.textContent=digit; d.classList.add('on');
+    if(solved[0]&&solved[1]&&solved[2]) unlock(1);
+    if(solved[3]&&solved[4]&&solved[5]) unlock(2);
+    if(solved.slice(6).every(Boolean)) unlock(3);
+    [1,2,3].forEach(paintCode);
+    nextState();
+  }
+  [1,4,5,6,7,8,9,10,11].forEach(function(n){
+    var a=$('#ans'+n),b=document.createElement('button');b.className='hideans';b.textContent='✕';b.title='Hide answer';b.setAttribute('aria-label','Hide answer');
+    b.addEventListener('click',function(){a.classList.remove('show');a.closest('.panel').classList.remove('done')});
+    a.appendChild(b);
+  });
+
+  /* cofres */
+  var codes={1:[7,4,5],2:[6,3,9],3:[8,4,7,6,2]};
+  document.querySelectorAll('.vault').forEach(function(v){
+    var n=v.getAttribute('data-v'), col={1:'#fca311',2:'#c77dff',3:'#80ed99'}[n];
+    v.querySelector('.vaultbox').innerHTML='<svg viewBox="0 0 240 220"><rect x="10" y="10" width="220" height="200" rx="22" fill="#3b4d78"/><g class="treasure"><rect x="26" y="26" width="188" height="168" rx="14" fill="#1b2a4d"/><text x="120" y="135" font-size="80" text-anchor="middle">'+({1:'🗝️',2:'💰',3:'👑'}[n])+'</text><text x="50" y="80" font-size="34">✨</text><text x="160" y="175" font-size="34">💎</text></g><g class="door"><rect x="26" y="26" width="188" height="168" rx="14" fill="#7d8fb8"/><circle cx="120" cy="110" r="52" fill="#3b4d78" stroke="'+col+'" stroke-width="8"/><g stroke="'+col+'" stroke-width="7" stroke-linecap="round"><path d="M120 70v80M80 110h80M92 82l56 56M148 82l-56 56"/></g><circle cx="120" cy="110" r="14" fill="#ffd166"/><text x="120" y="215" font-size="0">.</text></g></svg>';
+  });
+  function unlock(n){
+    var v=document.querySelector('.vault[data-v="'+n+'"]'), b=$('#open'+n);
+    if(v.classList.contains('open'))return;
+    b.disabled=false; v.querySelector('.vmsg').textContent='Code '+codes[n].join(' - ')+' complete! Click to open.';
+  }
+  var FIRST={1:0,2:3,3:6};
+  function vaultEl(n){return document.querySelector('.vault[data-v="'+n+'"]')}
+  /* The safe's panel shows the digits found so far. */
+  function paintCode(n){[].forEach.call(vaultEl(n).querySelectorAll('.code span'),function(el,i){var on=!!solved[FIRST[n]+i];el.textContent=on?codes[n][i]:'?';el.classList.toggle('on',on)})}
+  function openVault(n){
+    var v=vaultEl(n);
+    if(v.classList.contains('open'))return;
+    v.classList.add('open');$('#open'+n).disabled=true;
+    $('.safe[data-safe="'+n+'"]').classList.add('open');
+    v.querySelector('.vmsg').textContent={1:'🎉 Vault 1 is open! Inside... the key to Vault 2? 🤔',2:'🎉 Vault 2 is open! Only the King\'s vault is left! 👑',3:'👑 Vault 3 is open! Now let\'s play the FINAL GAME! 🎮'}[n];
+    confetti();sfx('fan');nextState();
+  }
+  [1,2,3].forEach(function(n){
+    vaultEl(n).querySelector('.codebox').innerHTML='<div class="code" role="group" aria-label="Code">'+codes[n].map(function(){return '<span></span>'}).join('')+'</div>';
+    paintCode(n);
+    $('#open'+n).addEventListener('click',function(){openVault(n)});
+  });
+  function confetti(){
+    var em=['🎉','✨','💎','⭐','🪙','🎊'];
+    for(var i=0;i<40;i++){
+      var c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');c.textContent=em[i%em.length];
+      c.style.left=(Math.random()*100)+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=(Math.random()*.8)+'s';
+      document.body.appendChild(c);setTimeout(function(x){x.remove()},5500,c);
+    }
+  }
+
+  /* timer */
+  var tEnd=0,tInt=null;
+  function tick(){
+    var s=Math.max(0,Math.round((tEnd-Date.now())/1000));
+    $('#tdisp').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+    $('#timerbtn').setAttribute('aria-label','Timer '+$('#tdisp').textContent);
+    $('#timerbtn').classList.add('run');$('#timerbtn').classList.toggle('end',s===0);
+    if(s===0){clearInterval(tInt);tInt=null;sfx('end');say('Time is up!')}
+  }
+  document.querySelectorAll('.tb[data-m]').forEach(function(b){
+    b.addEventListener('click',function(){tEnd=Date.now()+b.getAttribute('data-m')*60000;clearInterval(tInt);tInt=setInterval(tick,250);tick();closePops()});
+  });
+  $('#tstop').addEventListener('click',function(){clearInterval(tInt);tInt=null;$('#tdisp').textContent='--:--';$('#timerbtn').classList.remove('run','end');$('#timerbtn').setAttribute('aria-label','Timer');closePops()});
+
+  /* 1 mochila */
+  var ITEMS=[['Tent',12,'⛺'],['Water bottle',4,'💧'],['Sleeping bag',7,'🛌'],['Snack',5,'🥪'],['Book',2,'📖']];
+  var sel={}, box=$('#items');
+  ITEMS.forEach(function(it,idx){
+    var b=document.createElement('button');b.className='item';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="e">'+it[2]+'</span>'+it[0]+'<br>'+it[1]+' kg';
+    b.addEventListener('click',function(){
+      if(sel[idx])delete sel[idx];
+      else if(Object.keys(sel).length<3)sel[idx]=1;
+      else{$('#status').textContent='Only 3 items! Take one out to swap.';return}
+      refresh();
+    });
+    box.appendChild(b);
+  });
+  function refresh(){
+    var total=0,n=0;
+    Object.keys(sel).forEach(function(k){total+=ITEMS[k][1];n++});
+    [].forEach.call(box.children,function(c,i){c.classList.toggle('sel',!!sel[i]);c.setAttribute('aria-pressed',!!sel[i])});
+    var f=$('#fill');f.style.width=Math.min(100,total/20*100)+'%';f.classList.toggle('over',total>20);
+    $('#barlabel').textContent=total+' kg of 20 kg';
+    var st=$('#status');
+    if(n===0)st.textContent='Tap the items to try.';
+    else if(total>20)st.textContent='❌ Too heavy! It weighs '+total+' kg. Swap an item.';
+    else if(n<3)st.textContent='It weighs '+total+' kg. '+(20-total)+' kg left. Choose more items.';
+    else st.textContent='✅ It fits! It weighs '+total+' kg and '+(20-total)+(total===19?' kg is left.':' kg are left.');
+  }
+  $('#rev1').addEventListener('click',function(){sel={1:1,2:1,4:1};refresh();reveal('#ans1');solve(0,7)});
+
+  /* 2 grupos */
+  var kids=$('#kids'),faces=['🧒','👧','👦','🧒🏽','👧🏽','👦🏽'];
+  function drawKids(g){
+    kids.innerHTML='';kids.classList.toggle('grouped',g);
+    if(!g){for(var i=0;i<20;i++){var s=document.createElement('span');s.style.animation='pop .4s '+(i*25)+'ms backwards';s.textContent=faces[i%6];kids.appendChild(s)}}
+    else for(var k=0;k<4;k++){
+      var d=document.createElement('div');
+      d.className='group';d.style.animation='pop .5s '+(k*180)+'ms backwards';
+      d.innerHTML=faces[(k*5)%6]+faces[(k*5+1)%6]+faces[(k*5+2)%6]+faces[(k*5+3)%6]+faces[(k*5+4)%6]+'<small>Group '+(k+1)+'</small>';
+      kids.appendChild(d);
+    }
+  }
+  drawKids(false);
+  $('#rev2').addEventListener('click',function(){drawKids(true);reveal('#ans2');solve(1,4)});
+  $('#reset2').addEventListener('click',function(){drawKids(false);$('#ans2').classList.remove('show')});
+
+  /* 3 relógio */
+  var t=$('#ticks'),ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<12;i++){var l=document.createElementNS(ns,'line');l.setAttribute('x1',100);l.setAttribute('y1',10);l.setAttribute('x2',100);l.setAttribute('y2',i%3===0?26:18);l.setAttribute('stroke','currentColor');l.setAttribute('stroke-width',i%3===0?5:3);l.setAttribute('transform','rotate('+(i*30)+' 100 100)');t.appendChild(l)}
+  var minutes=0,rings=0;
+  function clock(){
+    $('#mm').style.transform='rotate('+(minutes*6)+'deg)';$('#hh').style.transform='rotate('+(240+minutes*.5)+'deg)';
+    $('#digital').textContent='08:'+('0'+minutes).slice(-2);
+    $('#rings').textContent=Array(rings+1).join('🔔 ');
+  }
+  $('#ring').addEventListener('click',function(){if(rings>=5)return;rings++;minutes+=10;clock();say($('#digital').textContent);if(rings===5){this.disabled=true;reveal('#ans3');solve(2,5)}});
+  $('#reset3').addEventListener('click',function(){rings=0;minutes=0;clock();$('#ring').disabled=false;$('#ans3').classList.remove('show')});
+
+  /* 4 papelaria */
+  var SHOP=[['Notebook',8,'📓'],['Pencil',3,'✏️'],['Eraser',2,'<svg viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true"><g transform="rotate(-28 24 24)"><rect x="5" y="14" width="38" height="20" rx="5" fill="#f28ba8"/><path d="M24 14h14a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H24z" fill="#5b8def"/><path d="M9 18h11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></g></svg>'],['Ruler',4,'📏'],['Glue',5,'<svg viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true"><path d="M21 3h6l2 10H19z" fill="#f59e0b"/><path d="M17 13h14l3 6v22a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V19z" fill="#fff" stroke="#9aa5bd" stroke-width="1.5"/><path d="M14 24h20v13H14z" fill="#3b82f6"/><path d="M19 30.5q2.5-4 5 0t5 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>']];
+  var cart={}, shop=$('#shop');
+  SHOP.forEach(function(it,idx){
+    var b=document.createElement('button');b.className='item';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<span class="e">'+it[2]+'</span>'+it[0]+'<br>$'+it[1];
+    b.addEventListener('click',function(){if(cart[idx])delete cart[idx];else cart[idx]=1;cartRefresh()});
+    shop.appendChild(b);
+  });
+  function cartRefresh(){
+    var tot=0,parts=[];
+    Object.keys(cart).forEach(function(k){tot+=SHOP[k][1];parts.push(SHOP[k][1])});
+    [].forEach.call(shop.children,function(c,i){c.classList.toggle('sel',!!cart[i]);c.setAttribute('aria-pressed',!!cart[i])});
+    var st=$('#shopst');
+    if(!parts.length)st.textContent='Tap the products to go shopping.';
+    else if(tot>20)st.textContent='❌ '+parts.join(' + ')+' = $'+tot+'. Not enough money!';
+    else st.textContent='🧾 '+parts.join(' + ')+' = $'+tot+' → change: 20 − '+tot+' = $'+(20-tot);
+  }
+  $('#rev4').addEventListener('click',function(){cart={0:1,2:1,3:1};cartRefresh();reveal('#ans4');solve(3,6)});
+
+  /* 5 bichos */
+  var beetles=0;
+  function bugs(){
+    var tot=24+beetles*6;
+    $('#bugs').textContent='🕷️🕷️🕷️'+(beetles?' '+Array(beetles+1).join('🪲'):'');
+    $('#bugst').textContent=(beetles?'24 + '+Array(beetles+1).join('6 + ').slice(0,-3)+' = ':'')+tot+' legs '+(tot===42?'✅':tot>42?'❌ too many':'');
+  }
+  bugs();
+  $('#bplus').addEventListener('click',function(){if(beetles<6){beetles++;bugs()}});
+  $('#bminus').addEventListener('click',function(){if(beetles>0){beetles--;bugs()}});
+  $('#rev5').addEventListener('click',function(){beetles=3;bugs();reveal('#ans5');solve(4,3)});
+
+  /* 6 balança */
+  var CLUES=['Clue 1: change the pineapple into apples. 🍍 = 🍎🍎🍎','Clue 2: so 🍉 = 🍎🍎🍎 + 🍎🍎🍎 + 🍎🍎🍎','Clue 3: count the apples. Each one weighs 1 kg!'],ci=0;
+  $('#clue').addEventListener('click',function(){if(ci<CLUES.length){var d=document.createElement('div');d.textContent=CLUES[ci++];say(d.textContent);d.style.animation='in .4s';$('#clues').appendChild(d)}if(ci>=CLUES.length)this.disabled=true});
+  $('#rev6').addEventListener('click',function(){reveal('#ans6');solve(5,9)});
+
+  /* cofre 3 */
+  document.querySelectorAll('.clb').forEach(function(b){
+    var n=b.getAttribute('data-n'),box=$('#cl'+n),hs=box.getAttribute('data-h').split('|'),k=0;
+    b.addEventListener('click',function(){if(k<hs.length){var d=document.createElement('div');d.textContent='💡 '+hs[k++];say(d.textContent);d.style.animation='in .4s';box.appendChild(d);sfx('blip')}if(k>=hs.length)b.disabled=true});
+  });
+  [7,8,9,10,11].forEach(function(n){
+    var b=$('#rev'+n);
+    b.addEventListener('click',function(){reveal('#ans'+n);solve(n-1,+b.getAttribute('data-d'))});
+  });
+
+  /* ======= JOGO ======= */
+  var LEVELS=[
+    {q:'🎒 Water bottle (4 kg) + Sleeping bag (7 kg) + Book (2 kg). How many kilos are <b>left</b> to reach 20 kg?',o:['13 kg','7 kg','9 kg'],c:1,
+     s:['💧 4 + 🛌 7 = <b>11</b>','11 + 📖 2 = <b>13 kg</b> in the backpack','Left: 20 − 13 = <b>7 kg</b> 🎉 (careful: 13 is the weight, not what is left!)']},
+    {q:'👫 20 students, groups of 5. How many <b>groups</b>?',o:['25','15','4'],c:2,
+     s:['Count in fives: 5, 10, 15, 20','<b>4 jumps</b> 🐸 → 4 groups','Check: 4 × 5 = <b>20</b> ✔ (25 is 20 + 5!)']},
+    {q:'⏰ The bell rings every 10 minutes. It rang at 8:00. What time is the <b>5th ring</b> after 8:00?',o:['8:05','8:50','8:15'],c:1,
+     s:['1st 8:10 · 2nd 8:20','3rd 8:30 · 4th 8:40','5th ring: 8:40 + 10 min = <b>8:50</b> 🔔 (8:05 is only 5 minutes later!)']},
+    {q:'🛒 Pedro has $20. He bought a notebook ($8), a ruler ($4) and an eraser ($2). How much <b>change</b> does he get?',o:['$6','$14','$8'],c:0,
+     s:['1st calculation (total): 8 + 4 + 2 = <b>$14</b>','2nd calculation (change): 20 − 14 = <b>$6</b>','$14 is what he <b>spent</b>. The change is what <b>comes back</b>! 💵']},
+    {q:'🕷️ 3 spiders (8 legs) and some beetles (6 legs). Total: 42 legs. How many <b>beetles</b>?',o:['3','7','4'],c:0,
+     s:['Spider legs: 8 + 8 + 8 = <b>24</b>','Left: 42 − 24 = <b>18</b> legs for the beetles','6 + 6 + 6 = 18 → <b>3 beetles</b> 🪲🪲🪲 (7 is 42 ÷ 6, forgetting the spiders!)']},
+    {q:'⚖️ 🍉 = 3 🍍 and 🍍 = 3 🍎. Each 🍎 weighs 1 kg. How much does the <b>watermelon</b> weigh?',o:['6 kg','3 kg','9 kg'],c:2,
+     s:['1 pineapple = 3 apples = <b>3 kg</b>','1 watermelon = 3 pineapples','3 + 3 + 3 = <b>9 kg</b> 🍉 (3 kg is only one pineapple!)']},
+    {q:'🃏 Ana had 15 stickers, got 9 and gave 16 to her brother. How many does she <b>have now</b>?',o:['8','24','6'],c:0,
+     s:['She got more: 15 + 9 = <b>24</b>','She gave some: 24 − 16 = <b>8</b>','Ana has <b>8 stickers</b> (24 was before she gave some away!)']},
+    {q:'📿 Pattern 🔴🔵🔵 on a necklace with 12 beads. How many are <b>red</b>?',o:['8','4','6'],c:1,
+     s:['The pattern part has <b>3 beads</b>: 🔴🔵🔵','12 ÷ 3 = <b>4 parts</b>','Each part has 1 red → <b>4 red beads</b> (8 are blue!)']},
+    {q:'🍬 4 bags with 5 candies each. The class ate 13. How many are <b>left</b>?',o:['7','9','20'],c:0,
+     s:['Total: 5 + 5 + 5 + 5 = <b>20 candies</b>','They ate 13: 20 − 13 = <b>7</b>','<b>7 candies</b> are left 🍬 (20 was before eating!)']},
+    {q:'🎂 Lucas is 3 years older than Bia. Together they are 15. How old is <b>Bia</b>?',o:['9','6','12'],c:1,
+     s:['Take away the extra 3 years: 15 − 3 = <b>12</b>','Split equally: 12 ÷ 2 = <b>6</b>','Bia is 6, Lucas is 9 → 6 + 9 = 15 ✔ (9 is Lucas\'s age!)']},
+    {q:'🍕 A pizza has 8 slices. 3 friends eat 2 slices each. How many slices are <b>left</b>?',o:['5','6','2'],c:2,
+     s:['They ate: 2 + 2 + 2 = <b>6 slices</b>','Left: 8 − 6 = <b>2</b>','<b>2 slices</b> are left 🍕 (5 is taking away only 3!)']}
+  ];
+  var MAGSVG='<svg viewBox="0 0 100 130" style="width:1em;height:1.3em;vertical-align:bottom;overflow:visible"><path d="M30 78 Q8 70 6 50 Q14 66 34 70Z" fill="#a0612b"/><rect x="36" y="100" width="11" height="20" rx="4" fill="#c98a4b"/><rect x="53" y="100" width="11" height="20" rx="4" fill="#c98a4b"/><rect x="36" y="111" width="11" height="5" fill="#fff"/><rect x="53" y="111" width="11" height="5" fill="#fff"/><ellipse cx="40" cy="123" rx="9" ry="5" fill="#3d3d4d"/><ellipse cx="60" cy="123" rx="9" ry="5" fill="#3d3d4d"/><path d="M32 86 H68 L70 104 H30Z" fill="#2b59c3"/><path d="M30 60 Q50 54 70 60 L72 90 H28Z" fill="#ffd60a" stroke="#2a9d4b" stroke-width="2.5"/><text x="50" y="80" font-size="8.5" font-weight="900" text-anchor="middle" fill="#14532d" font-family="Arial,sans-serif">MAGRELA</text><path d="M30 62 Q22 74 26 86" stroke="#c98a4b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M70 62 Q80 70 80 80" stroke="#c98a4b" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="84" cy="88" r="12" fill="#ffe066" stroke="#2a9d4b" stroke-width="2"/><path d="M84 81 l6 4 -2 7 h-8 l-2 -7z" fill="#2a9d4b"/><path d="M24 20 Q12 26 16 46 Q24 44 30 32Z" fill="#8b5a2b"/><path d="M76 20 Q88 26 84 46 Q76 44 70 32Z" fill="#8b5a2b"/><ellipse cx="50" cy="36" rx="24" ry="23" fill="#c98a4b"/><ellipse cx="50" cy="48" rx="13" ry="10" fill="#e3b47c"/><ellipse cx="50" cy="42" rx="6" ry="4.5" fill="#2b1a10"/><path d="M44 51 Q50 56 56 51" stroke="#2b1a10" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="40" cy="31" r="7" fill="#fff"/><circle cx="60" cy="31" r="7" fill="#fff"/><circle cx="41" cy="32" r="4.8" fill="#7a4a1f"/><circle cx="59" cy="32" r="4.8" fill="#7a4a1f"/><circle cx="42.5" cy="30" r="1.7" fill="#fff"/><circle cx="60.5" cy="30" r="1.7" fill="#fff"/><g fill="#ffd60a" stroke="#2a9d4b" stroke-width="1.5"><path d="M20 20 l-7 -5 v10z M20 20 l7 -5 v10z"/><path d="M80 20 l-7 -5 v10z M80 20 l7 -5 v10z"/></g><circle cx="20" cy="20" r="2.5" fill="#2a9d4b"/><circle cx="80" cy="20" r="2.5" fill="#2a9d4b"/></svg>';
+  var NL=LEVELS.length,SX=[],GAP=440,START=520;
+  for(var k=0;k<NL;k++)SX.push(START+k*GAP);
+  var CHEST=START+NL*GAP, WORLDW=CHEST+500;
+  var world=$('#world'),XMAS=root.hasAttribute('data-xmas');
+  world.style.width=WORLDW+'px';
+  var html='<div class="ground" style="width:'+WORLDW+'px"></div>';
+  for(var c=0;c<WORLDW;c+=520)html+='<div class="cloud" style="left:'+(c+120)+'px;top:'+(8+(c/520%3)*7)+'%">☁️</div>';
+  for(var tr=250;tr<WORLDW;tr+=GAP)html+='<div class="tree" style="left:'+tr+'px">'+(XMAS?['🎄','⛄','🎄','🎁']:['🌳','🌲','🌳','🍄'])[Math.floor(tr/GAP)%4]+'</div>';
+  SX.forEach(function(x,i){html+='<div class="station" id="st'+i+'" style="left:'+x+'px"><div class="sign">'+(i<3?'🟡':i<6?'🟣':'🟢')+' Door '+(i+1)+'</div><div class="door">🚪</div><div class="star">⭐</div></div>'});
+  html+='<div class="station" style="left:'+CHEST+'px"><div class="sign">🏆 Treasure</div><div class="door">💎</div></div>';
+  html+='<div class="station" style="left:'+(CHEST+170)+'px"><div class="sign" style="background:#c1121f;color:#fff">'+(XMAS?'Ho ho ho!':'Well done!')+'</div><div class="door">'+(XMAS?'🎅':'🎉')+'</div></div>';
+  html+='<div class="tree" style="left:'+(CHEST-120)+'px">'+(XMAS?'🎁':'🌲')+'</div><div class="tree" style="left:'+(CHEST+300)+'px">'+(XMAS?'🎄':'🌳')+'</div>';
+  var COINS=[],CRABS=[];
+  SX.concat([CHEST]).forEach(function(x,i){
+    [-300,-240,-180].forEach(function(dx,j){var c={x:x+dx,h:(j===1?150:20),got:0};COINS.push(c);html+='<div class="coin" id="co'+(COINS.length-1)+'" style="left:'+c.x+'px;bottom:calc(21% + '+c.h+'px)">🪙</div>'});
+    if(i>0){var cr={c:x-240,r:110,sp:1.2+(i%3)*.35,x:x-240};CRABS.push(cr);html+='<div class="crab" id="cr'+(CRABS.length-1)+'">🦀</div>'}
+  });
+  var FOOD=[];
+  for(var dx=150;dx<CHEST;dx+=330){html+='<div class="deco" style="left:'+dx+'px">'+['🌷','🌻','🌼','🌹'][Math.floor(dx/330)%4]+'</div>'}
+  SX.forEach(function(x,i){if(i%3===1){var f={x:x-120,h:190,got:0};FOOD.push(f);html+='<div class="coin" id="fo'+(FOOD.length-1)+'" style="left:'+f.x+'px;bottom:calc(21% + '+f.h+'px)">🍝</div>'}});
+  if(XMAS)html+='<div class="station" style="left:'+(CHEST+300)+'px"><div class="sign" style="background:#8b5a2b;color:#fff">Reindeer</div><div class="door">🦌</div></div>';
+  html+='<div id="dog"><span style="display:inline-block">'+MAGSVG+'</span><small>Magrela</small></div>';
+  html+='<div id="hero">🕵️</div>';
+  world.innerHTML=html;
+  var hero=$('#hero'),dog=$('#dog'),dogX=60,finaleAt=0;
+  /* One-shot animations are removed when they end, or they would keep overriding walk and punch. */
+  hero.addEventListener('animationend',function(e){if(e.target===hero)hero.classList.remove('punch','spin','hurt')});
+  for(var bi=0;bi<2;bi++){var bd=document.createElement('div');bd.className='bird';bd.setAttribute('aria-hidden','true');bd.textContent='🐦';bd.style.top=(8+bi*7)+'%';bd.style.animationDuration=(9+bi*3)+'s';bd.style.animationDelay=(-bi*4)+'s';$('#game').appendChild(bd)}
+  if(XMAS)(function(){var L=$('#lights'),cols=['#e63946','#80ed99','#ffd166','#4cc9f0'];for(var i=0;i<26;i++){var b=document.createElement('i');b.style.background=cols[i%4];b.style.animationDelay=(i%4*.2)+'s';L.appendChild(b)}
+    var S=$('#snow');for(var j=0;j<18;j++){var f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=(Math.random()*100)+'%';f.style.fontSize=(12+Math.random()*20)+'px';f.style.animationDuration=(5+Math.random()*7)+'s';f.style.animationDelay=(-Math.random()*10)+'s';S.appendChild(f)}})();
+  var G={x:120,y:0,vy:0,face:1,done:LEVELS.map(function(){return 0}),right:0,miss:[],lvl:-1,step:0,over:false};
+  var keys={l:false,r:false}, modalOn=false, last=0;
+
+  function summary(){
+    $('#codesdone').innerHTML=[1,2,3].map(function(n){return '<span class="c'+n+'">🔓 '+codes[n].join(' ')+'</span>'}).join('');
+    var r=$('#review');r.textContent=G.miss.length?'Let\'s look again:':'🌟 Every door right the first time!';
+    G.miss.forEach(function(i){
+      var b=document.createElement('button'),tag=slides[SLIDE[i]].querySelector('.tag').textContent.trim();
+      /* Short label: riddle number and its picture. */
+      b.textContent='#'+(i+1)+' '+tag.split(' ').pop();b.title=screenName(SLIDE[i]);b.setAttribute('aria-label',b.title);
+      b.addEventListener('click',function(){go(SLIDE[i])});r.appendChild(b);
+    });
+  }
+
+  /* The question covers the game but leaves the slide buttons free, and the top bar on a tall screen. */
+  function fitModal(){
+    var m=$('#modal');
+    m.style.setProperty('--navh',$('#nav').offsetHeight+'px');
+    m.style.setProperty('--toph',(innerHeight>500?$('#top').offsetHeight:0)+'px');
+  }
+  window.addEventListener('resize',fitModal);
+  function openLevel(i){
+    modalOn=true;keys.l=keys.r=false;G.lvl=i;G.step=0;
+    var L=LEVELS[i];
+    $('#mtag').textContent='DOOR '+(i+1)+(i<3?' · Vault 1':i<6?' · Vault 2':' · Vault 3');
+    $('#mtag').style.background=i<3?'#fca311':i<6?'#c77dff':'#80ed99';
+    $('#mq').innerHTML=L.q;$('#mfb').textContent='';$('#mfb').className='';$('#msteps').innerHTML='';
+    $('#mnext').style.display='none';$('#mgo').style.display='none';
+    var op=$('#mopts');op.innerHTML='';
+    L.o.forEach(function(txt,j){
+      var b=document.createElement('button');b.textContent=txt;
+      b.addEventListener('click',function(){answer(j)});op.appendChild(b);
+    });
+    fitModal();
+    $('#modal').classList.add('show');$('#mcard').scrollTop=0;padState();$('#mcard').focus({preventScroll:true});
+  }
+  function answer(j){
+    var L=LEVELS[G.lvl],bs=$('#mopts').children;
+    if($('#mnext').style.display!=='none'||$('#mgo').style.display!=='none')return;
+    [].forEach.call(bs,function(b,k){b.disabled=true;if(k===L.c)b.classList.add('right');else if(k===j)b.classList.add('wrong')});
+    if(j===L.c){G.right++;sfx('ok');$('#mfb').textContent='🎉 Correct! Let\'s see if your thinking was the same:';$('#mfb').className='good'}
+    else{G.miss.push(G.lvl);sfx('bad');$('#mfb').textContent='🤔 Almost! Let\'s find where the thinking changed:';$('#mfb').className='bad'}
+    $('#mnext').style.display='inline-block';
+    say($('#mfb').textContent);$('#mcard').focus({preventScroll:true});
+  }
+  function nextStep(){
+    var L=LEVELS[G.lvl];
+    if(G.step<L.s.length){sfx('blip');var li=document.createElement('li');li.innerHTML='Step '+(G.step+1)+': '+L.s[G.step];$('#msteps').appendChild(li);say(li.textContent);G.step++}
+    if(G.step>=L.s.length){var had=document.activeElement===$('#mnext');$('#mnext').style.display='none';$('#mgo').style.display='inline-block';if(had)$('#mgo').focus({preventScroll:true})}
+    var card=$('#mcard');card.scrollTop=card.scrollHeight;
+  }
+  function closeLevel(){
+    G.done[G.lvl]=1;$('#st'+G.lvl).classList.add('done');
+    $('#score').textContent='⭐ '+G.done.reduce(function(a,b){return a+b})+' / '+NL+' · ✅ correct: '+G.right;
+    $('#modal').classList.remove('show');modalOn=false;G.x+=90;padState();$('#game').focus({preventScroll:true});
+  }
+  /* A finger still down when a card pops up must not press whatever appears under it. */
+  var downOn=null;
+  document.addEventListener('pointerdown',function(e){downOn=e.target},true);
+  ['#modal','#finale'].forEach(function(id){$(id).addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(b&&e.detail&&!b.contains(downOn))e.stopPropagation();
+  },true)});
+  $('#toextra').addEventListener('click',function(){go(cur+1)});
+  $('#mnext').addEventListener('click',nextStep);
+  $('#mgo').addEventListener('click',closeLevel);
+  $('#replay').addEventListener('click',function(){
+    G={x:120,y:0,vy:0,face:1,done:LEVELS.map(function(){return 0}),right:0,miss:[],lvl:-1,step:0,over:false};
+    document.querySelectorAll('.station.done').forEach(function(s){s.classList.remove('done')});
+    $('#score').textContent='⭐ 0 / '+NL;coinN=0;$('#coins').textContent='🪙 0';FOOD.forEach(function(c,i){c.got=0;$('#fo'+i).classList.remove('got')});CRABS.forEach(function(c){c.dead=0});dogX=60;COINS.forEach(function(c,i){c.got=0;$('#co'+i).classList.remove('got')});$('#pick').classList.remove('hide');pickOn=true;$('#finale').classList.remove('show');nextState();padState();
+  });
+
+  function jump(){if(G.y===0&&!modalOn&&!pickOn&&!G.over){G.vy=900;sfx('jump');if(hero.getAttribute('data-c')==='💃'){hero.classList.remove('spin');void hero.offsetWidth;hero.classList.add('spin')}}}
+  var coinN=0,hurtT=0,pickOn=true;
+  var punchCD=0;
+  function punch(){
+    if(modalOn||pickOn||G.over||cur!==GAME)return;
+    var now=performance.now()/1000;if(now<punchCD)return;punchCD=now+.35;
+    var f=G.face;sfx('swoosh');
+    // investida: o personagem avança na direção do golpe
+    hero.style.setProperty('--lx',(f*46)+'px');
+    hero.classList.remove('punch','spin');void hero.offsetWidth;hero.classList.add('punch');
+    // punho voando para a frente
+    var fist=document.createElement('div');fist.className='fist';fist.textContent='👊';
+    fist.style.left=(G.x+f*55)+'px';fist.style.bottom='calc(21% + '+(G.y+40)+'px)';
+    fist.style.setProperty('--fx',(f*110)+'px');fist.style.setProperty('--fs',f<0?-1:1);
+    world.appendChild(fist);setTimeout(function(){fist.remove()},300);
+    var hitAny=false;
+    CRABS.forEach(function(c){
+      var d=(c.x-G.x)*f;
+      if(now>=(c.dead||0)&&d>-30&&d<170&&G.y<90){
+        hitAny=true;c.dead=now+4;
+        var fly=document.createElement('div');fly.className='crabfly';fly.textContent='🦀';
+        fly.style.left=c.x+'px';fly.style.setProperty('--dx',(f*260)+'px');world.appendChild(fly);
+        var b=document.createElement('div');b.className='pow';b.textContent='💥';b.style.left=c.x+'px';world.appendChild(b);
+        var t=document.createElement('div');t.className='powtxt';t.textContent=['POW!','BAM!','KAPOW!','BOOM!'][Math.floor(Math.random()*4)];
+        t.style.left=c.x+'px';world.appendChild(t);
+        setTimeout(function(){fly.remove();b.remove();t.remove()},900);
+      }
+    });
+    if(hitAny){sfx('pow');var g=$('#game');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}
+  }
+  $('#pp').addEventListener('pointerdown',function(e){e.preventDefault();punch()});
+  [['🕵️','Detective','🕵️'],XMAS?['🎅','Santa Claus','🎅']:['🧙','Wizard','🧙'],['👧','Girl','👧'],['👦','Boy','👦'],['⚽','Soccer player','<span class="ball">⚽</span>🏃'],['💃','Ballerina','💃'],['🦸','Superhero','🦸'],[MAGSVG,'Magrela',MAGSVG]].forEach(function(c){
+    var b=document.createElement('button');b.innerHTML='<span>'+c[0]+'</span>'+c[1];
+    b.addEventListener('click',function(){hero.innerHTML=c[2];dog.style.display=c[1]==='Magrela'?'none':'';hero.setAttribute('data-c',c[0]);$('#pick').classList.add('hide');pickOn=false;padState();$('#game').focus({preventScroll:true});sfx('ok')});
+    $('#chars').appendChild(b);
+  });
+  function padState(){$('#pad').style.visibility=pickOn||modalOn||G.over?'hidden':''}
+  padState();
+  function loop(ts){
+    var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+    if(cur===GAME&&!modalOn&&!G.over&&!pickOn){
+      var dir=(keys.r?1:0)-(keys.l?1:0);
+      if(dir)G.face=dir;
+      G.x+=dir*340*dt;
+      G.vy-=2400*dt;G.y=Math.max(0,G.y+G.vy*dt);if(G.y===0)G.vy=0;
+      G.x=Math.max(60,Math.min(CHEST,G.x));
+      for(var i=0;i<NL;i++){
+        if(!G.done[i]){ if(G.x>SX[i]-70){G.x=SX[i]-70;openLevel(i)} break; }
+      }
+      if(G.x>=CHEST-10&&!G.over){G.over=true;finaleAt=performance.now();keys.l=keys.r=false;$('#finsc').textContent='You opened '+NL+' doors, got '+G.right+' of '+NL+' right the first time and collected '+coinN+(coinN===1?' coin':' coins')+'! 🧠';$('#finsc').style.fontSize='';$('#finhero').innerHTML=hero.innerHTML;summary();$('#finale').classList.add('show');padState();say($('#finsc').textContent);nextState();confetti();sfx('fan');setTimeout(function(){sfx('67')},1300)}
+      hero.classList.toggle('walk',!!dir&&G.y===0);
+      var now=ts/1000;
+      COINS.forEach(function(c,i){if(!c.got&&Math.abs(G.x-c.x)<45&&Math.abs(G.y-c.h)<70){c.got=1;coinN++;$('#co'+i).classList.add('got');$('#coins').textContent='🪙 '+coinN;sfx('coin')}});
+      FOOD.forEach(function(c,i){if(!c.got&&Math.abs(G.x-c.x)<45&&Math.abs(G.y-c.h)<80){c.got=1;coinN+=3;$('#fo'+i).classList.add('got');$('#coins').textContent='🪙 '+coinN;sfx('fan')}});
+      CRABS.forEach(function(c,i){
+        c.x=c.c+Math.sin(now*c.sp+i)*c.r;
+        var el=$('#cr'+i);el.style.left=c.x+'px';el.classList.toggle('dead',now<(c.dead||0));
+        if(now<(c.dead||0))return;
+        if(now>hurtT&&Math.abs(G.x-c.x)<50&&G.y<45){hurtT=now+1;G.x+=G.x<c.x?-150:150;G.vy=500;sfx('bad');hero.classList.remove('hurt');void hero.offsetWidth;hero.classList.add('hurt')}
+      });
+    }
+    /* The world is drawn for a mid-sized screen: it shrinks on a low one (jumps stay in view) and grows on a 4K one. */
+    var box=$('#game'),h=box.clientHeight,sc=h<460?h/460||1:Math.max(1,h/850),vw=box.clientWidth/sc;
+    var cam=Math.max(0,Math.min(WORLDW-vw,G.x-vw*.35));
+    world.style.height=(100/sc)+'%';
+    world.style.transform='scale('+sc+') translateX('+(-cam)+'px)';
+    dogX+=((G.x-90*G.face)-dogX)*(1-Math.pow(.94,dt*60));dog.style.left=dogX+'px';
+    hero.style.left=G.x+'px';hero.style.marginBottom=G.y+'px';
+    hero.style.transform=hero.getAttribute('data-c')===MAGSVG?'none':'scaleX('+(G.face<0?1:-1)+')';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  function hold(id,k){
+    var b=$(id);
+    b.addEventListener('pointerdown',function(e){e.preventDefault();keys[k]=true});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){keys[k]=false})});
+  }
+  hold('#pl','l');hold('#pr','r');
+  $('#pj').addEventListener('pointerdown',function(e){e.preventDefault();jump()});
+  /* Keyboard and screen readers send a click with no pointer: one press is one step. */
+  var stepT={};
+  function step1(k){keys[k]=true;clearTimeout(stepT[k]);stepT[k]=setTimeout(function(){keys[k]=false},220)}
+  [['#pl',function(){step1('l')}],['#pr',function(){step1('r')}],['#pj',jump],['#pp',punch]].forEach(function(p){$(p[0]).addEventListener('click',function(e){if(!e.detail)p[1]()})});
+  ['#pad','#world'].forEach(function(id){$(id).addEventListener('contextmenu',function(e){e.preventDefault()})});
+
+  /* navegação */
+  $('#next').addEventListener('click',function(){go(cur+1)});
+  $('#prev').addEventListener('click',function(){go(cur-1)});
+  var REV={1:'#rev1',2:'#rev2',3:'#ring',4:'#open1',6:'#rev4',7:'#rev5',8:'#rev6',9:'#open2'};
+  ['#rev7','#rev8','#rev9','#rev10','#rev11','#open3'].forEach(function(id){REV[slides.indexOf($(id).closest('.slide'))]=id});
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    var k=e.key, act=k===' '||k==='Enter';
+    if(k==='Escape'){closePops();return}
+    if(k==='m'||k==='M'){if(!e.repeat)musicToggle();return}
+    if(k==='f'||k==='F'){if(!e.repeat&&!$('#fs').hidden)$('#fs').click();return}
+    /* A button or link reached with the keyboard keeps its own Space and Enter. */
+    if(act&&e.target.closest&&e.target.closest('button,a'))return;
+    var right=k==='ArrowRight', left=k==='ArrowLeft';
+    /* Once the ending has been on screen for a moment, the arrows change slides again. */
+    var ended=cur===GAME&&G.over&&performance.now()-finaleAt>1500;
+    if(cur===GAME&&!ended){
+      if(k==='PageDown'){go(cur+1);return}
+      if(k==='PageUp'){go(cur-1);return}
+      if(right||left||k===' '||k==='ArrowUp'||(act&&modalOn))e.preventDefault();
+      if(modalOn){
+        var opt=$('#mopts').children[+k-1];
+        if(opt){opt.click();return}
+        if((act||k==='ArrowUp')&&!e.repeat){var n=$('#mnext'),g=$('#mgo');if(n.style.display!=='none')n.click();else if(g.style.display!=='none')g.click()}
+        return;
+      }
+      if(right)keys.r=true;
+      else if(left)keys.l=true;
+      else if(k===' '||k==='ArrowUp')jump();
+      else if(k==='x'||k==='X'||k==='z'||k==='Z')punch();
+      return;
+    }
+    if(ended&&e.repeat)return;
+    if(right||k==='PageDown'){e.preventDefault();go(cur+1)}
+    else if(left||k==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(act&&!e.repeat){var b=REV[cur]&&$(REV[cur]);if(b&&!b.disabled){e.preventDefault();b.click()}}
+    else if((k==='ArrowDown'||k==='ArrowUp')&&!e.target.closest('.pop')){
+      var box=slides[cur].querySelector('.panel');
+      if(!box||box.scrollHeight<=box.clientHeight)box=slides[cur];
+      if(box.scrollHeight>box.clientHeight){e.preventDefault();box.scrollTop+=(k==='ArrowDown'?1:-1)*box.clientHeight/2}
+    }
+  });
+  document.addEventListener('keyup',function(e){if(e.key==='ArrowRight')keys.r=false;if(e.key==='ArrowLeft')keys.l=false});
+  window.addEventListener('blur',function(){keys.l=keys.r=false});
+  go(0);
+})();
+</script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+</body>
+</html>
